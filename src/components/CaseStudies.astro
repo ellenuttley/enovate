@@ -1,0 +1,33 @@
+---
+import proof from '../data/proof.json';
+
+// Hidden automatically until Emily adds a case study in the admin panel.
+interface CaseStudy { title: string; sector?: string; client?: string; challenge: string; approach: string; outcome: string }
+interface Props { sector?: string }
+const { sector } = Astro.props;
+const all = proof.caseStudies as CaseStudy[];
+const items = sector ? all.filter((c) => c.sector === sector) : all;
+---
+
+{
+  items.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>{proof.caseStudiesHeading}</h2>
+        </div>
+        <div class="grid grid--2">
+          {items.map((c) => (
+            <article class="card">
+              {c.client && <span class="eyebrow">{c.client}</span>}
+              <h3>{c.title}</h3>
+              <p><strong>The challenge:</strong> {c.challenge}</p>
+              <p><strong>What we did:</strong> {c.approach}</p>
+              <p><strong>The result:</strong> {c.outcome}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

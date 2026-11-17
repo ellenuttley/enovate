@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Testimonials from '../components/Testimonials.astro';
+import BookButton from '../components/BookButton.astro';
+import biz from '../data/business-services.json';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Enovate Business Services',
+    description: biz.seoDescription,
+    serviceType: biz.areas.map((a) => a.name).join(', '),
+    provider: { '@id': new URL('/#business', Astro.site).href },
+    areaServed: 'South Yorkshire',
+    url: new URL(Astro.url.pathname, Astro.site).href,
+  },
+];
+---
+
+<BaseLayout title={biz.seoTitle} description={biz.seoDescription} schema={schema}>
+  <PageHero eyebrow={biz.subheading} title={biz.heading} lead={biz.intro} crumbs={[{ label: 'Business Services' }]} />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>{biz.areasHeading}</h2></div>
+      <div class="grid grid--3">
+        {
+          biz.areas.map((a) => (
+            <article class="card">
+              <h3>{a.name}</h3>
+              <p>{a.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="plans">
+    <div class="container">
+      <div class="section-head">
+        <h2>{biz.plansHeading}</h2>
+        <p class="lead">{biz.plansIntro}</p>
+      </div>
+      <div class="plans">
+        {
+          biz.plans.map((p) => (
+            <article class={`card plan${p.featured ? ' plan--featured' : ''}`}>
+              <h3>{p.name}</h3>
+              <p class="plan__price">
+                {p.price}
+                {p.period && <span>{p.period}</span>}
+              </p>
+              <p class="plan__capacity">{p.capacity}</p>
+              <p>{p.description}</p>
+              <p class="plan__ideal"><strong>Ideal for:</strong> {p.idealFor}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="note">{biz.availabilityNote}</p>
+      <div class="btn-row" style="justify-content:center"><BookButton /></div>
+    </div>
+  </section>
+
+  <Testimonials />
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Looking to redesign how things work?</h2>
+      <p class="lead">Workflow designs, process redesign and systems implementation are delivered as fixed-scope advisory projects through Enovate Advisory Solutions.</p>
+      <a href="/services/">Explore Enovate Advisory Solutions →</a>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .plans { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); align-items: stretch; }
+  .plan { position: relative; display: flex; flex-direction: column; }
+  .plan--featured { border: 2px solid var(--green-600); }
+  .plan__price { font-size: 1.75rem; font-weight: 800; color: var(--purple-700); line-height: 1.2; margin-bottom: 4px; }
+  .plan__price span { display: block; font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }
+  .plan__capacity { font-weight: 700; color: var(--green-700); }
+  .plan__ideal { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.95rem; color: var(--ink-soft); }
+  .note { text-align: center; color: var(--ink-soft); margin: 28px auto 20px; max-width: 640px; }
+</style>

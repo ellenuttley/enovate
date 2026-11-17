@@ -1,0 +1,62 @@
+---
+import site from '../data/site.json';
+import services from '../data/services.json';
+import sectors from '../data/sectors.json';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="/images/enovate-logo.webp" alt="Enovate Advisory Solutions and Business Services" width="486" height="127" loading="lazy" />
+      <p>{site.promise}</p>
+      <p class="footer-location">{site.location}</p>
+      {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
+      {site.phone && <p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>}
+    </div>
+
+    <nav aria-label="Advisory services">
+      <h2>Advisory services</h2>
+      <ul>
+        {services.pages.map((p) => <li><a href={`/services/${p.slug}/`}>{p.menuTitle}</a></li>)}
+        <li><a href="/business-services/">Business Services</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Sectors">
+      <h2>Sectors</h2>
+      <ul>
+        {sectors.sectors.map((s) => <li><a href={`/sectors/${s.slug}/`}>{s.name}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/how-we-work/">How we work</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy policy</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; {year} {site.businessName}. Enovate Business Services is a service of {site.businessName}.</p>
+    <p>Serving {site.areasServed.slice(0, 4).join(', ')} and beyond.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--purple-50); border-top: 1px solid var(--line); padding-top: 56px; font-size: 0.95rem; }
+  .footer-grid { display: grid; gap: 32px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+  .footer-brand img { height: 52px; width: auto; margin-bottom: 16px; }
+  .footer-brand p { color: var(--ink-soft); max-width: 340px; }
+  .footer-location { font-weight: 700; color: var(--purple-700) !important; }
+  .site-footer h2 { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .site-footer nav a { color: var(--ink); text-decoration: none; display: inline-block; padding: 4px 0; }
+  .site-footer nav a:hover { color: var(--green-700); text-decoration: underline; }
+  .footer-bottom { margin-top: 40px; padding-block: 20px 28px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--ink-soft); font-size: 0.875rem; }
+  .footer-bottom p { margin: 0; }
+</style>

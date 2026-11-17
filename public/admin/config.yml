@@ -1,0 +1,277 @@
+# Decap CMS configuration: this defines what Emily can edit at /admin/
+# Every save commits the change to GitHub, and Netlify rebuilds the site
+# automatically (usually within a minute or two).
+
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    update: 'Update {{collection}} “{{slug}}” via the website editor'
+
+# Uncomment to test the editor locally with `npx decap-server`
+# local_backend: true
+
+site_url: https://enovateadvisory.co.uk
+display_url: https://enovateadvisory.co.uk
+logo_url: /images/enovate-logo.webp
+locale: en
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: settings
+    label: Business details
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Business details & booking link
+        file: src/data/site.json
+        format: json
+        fields:
+          - { name: businessName, label: Business name, widget: string }
+          - { name: founder, label: Founder, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: email, label: Contact email (shown on the site), widget: string, required: false }
+          - { name: phone, label: Phone number (shown on the site), widget: string, required: false }
+          - name: bookingUrl
+            label: Booking link (e.g. Calendly)
+            hint: Leave empty and the "Book a discovery call" buttons go to the contact form instead.
+            widget: string
+            required: false
+          - { name: bookingButtonText, label: Booking button text, widget: string }
+          - { name: location, label: Short location line, widget: string }
+          - { name: locationDetail, label: Where you work (full sentence), widget: text }
+          - { name: areasServed, label: Areas served (for search engines), widget: list, field: { name: area, label: Area, widget: string } }
+          - { name: promise, label: The Enovate promise (footer), widget: text }
+          - { name: linkedinUrl, label: LinkedIn page link, widget: string, required: false }
+
+  - name: proof
+    label: Testimonials & case studies
+    editor: { preview: false }
+    files:
+      - name: proof
+        label: Testimonials & case studies
+        file: src/data/proof.json
+        format: json
+        fields:
+          - { name: testimonialsHeading, label: Testimonials heading, widget: string }
+          - name: testimonials
+            label: Testimonials
+            hint: These appear across the site as soon as you add the first one.
+            widget: list
+            required: false
+            summary: '{{fields.name}}'
+            fields:
+              - { name: quote, label: Quote, widget: text }
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Job title, widget: string, required: false }
+              - { name: organisation, label: Organisation, widget: string, required: false }
+          - { name: caseStudiesHeading, label: Case studies heading, widget: string }
+          - name: caseStudies
+            label: Case studies
+            hint: Each case study appears on the sector page you choose.
+            widget: list
+            required: false
+            summary: '{{fields.title}}'
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: client, label: Client name or description, widget: string, required: false }
+              - name: sector
+                label: Sector
+                widget: select
+                options:
+                  - { label: 'Care, community & social enterprise', value: care-community-social-enterprise }
+                  - { label: 'Regulated professional services', value: regulated-professional-services }
+                  - { label: 'Field services, utilities & trades', value: field-services-trades }
+                  - { label: 'Live experiences, workshops & events', value: events-live-experiences }
+              - { name: challenge, label: The challenge, widget: text }
+              - { name: approach, label: What we did, widget: text }
+              - { name: outcome, label: The result, widget: text }
+
+  - name: pages
+    label: Pages
+    editor: { preview: false }
+    files:
+      - name: home
+        label: Home page
+        file: src/data/home.json
+        format: json
+        fields:
+          - { name: seoTitle, label: Google title, hint: About 50–60 characters, widget: string }
+          - { name: seoDescription, label: Google description, hint: About 140–160 characters, widget: text }
+          - { name: heroEyebrow, label: Small text above headline, widget: string }
+          - { name: heroHeadline, label: Headline, widget: string }
+          - { name: heroSubheadline, label: Sub-headline, widget: text }
+          - { name: leadParagraph, label: Intro paragraph, widget: text }
+          - { name: problemsHeading, label: Problems heading, widget: string }
+          - { name: problemsIntro, label: Problems intro, widget: text }
+          - name: problems
+            label: Problems we solve
+            widget: list
+            summary: '{{fields.challenge}}'
+            fields:
+              - { name: challenge, label: Client challenge, widget: string }
+              - { name: response, label: Enovate response, widget: text }
+              - { name: outcome, label: Intended outcome, widget: string }
+          - { name: waysHeading, label: '"Two ways we can help" heading', widget: string }
+          - { name: easyHeading, label: EAS+Y heading, widget: string }
+          - { name: easyText, label: EAS+Y text, widget: text }
+
+      - name: services
+        label: Advisory services
+        file: src/data/services.json
+        format: json
+        fields:
+          - { name: seoTitle, label: Google title (services overview), widget: string }
+          - { name: seoDescription, label: Google description (services overview), widget: text }
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: approachHeading, label: Approach heading, widget: string }
+          - { name: approachText, label: Approach text, widget: text }
+          - name: pages
+            label: Service pages
+            hint: Changing the "web address" changes the page URL, so avoid this once the site is live.
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: slug, label: Web address (no spaces), widget: string }
+              - { name: menuTitle, label: Menu title, widget: string }
+              - { name: title, label: Page title, widget: string }
+              - { name: seoTitle, label: Google title, widget: string }
+              - { name: seoDescription, label: Google description, widget: text }
+              - { name: summary, label: One-line summary, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - name: services
+                label: Services on this page
+                widget: list
+                summary: '{{fields.name}}'
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: description, label: Description, widget: text }
+              - { name: outcome, label: The outcome, widget: text }
+
+      - name: business-services
+        label: Business Services & prices
+        file: src/data/business-services.json
+        format: json
+        fields:
+          - { name: seoTitle, label: Google title, widget: string }
+          - { name: seoDescription, label: Google description, widget: text }
+          - { name: heading, label: Heading, widget: string }
+          - { name: subheading, label: Small text above heading, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: availabilityNote, label: Availability note, widget: text }
+          - { name: areasHeading, label: Support areas heading, widget: string }
+          - name: areas
+            label: Support areas
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: description, label: Description, widget: text }
+          - { name: plansHeading, label: Plans heading, widget: string }
+          - { name: plansIntro, label: Plans intro, widget: text }
+          - name: plans
+            label: Support plans
+            widget: list
+            summary: '{{fields.name}} – {{fields.price}}'
+            fields:
+              - { name: name, label: Plan name, widget: string }
+              - { name: price, label: Price (e.g. "From £525"), widget: string }
+              - { name: period, label: Price note (e.g. "per month + VAT"), widget: string, required: false }
+              - { name: capacity, label: Hours / capacity, widget: string }
+              - { name: description, label: Description, widget: text }
+              - { name: idealFor, label: Ideal for, widget: string }
+              - { name: featured, label: Highlight this plan, widget: boolean, default: false }
+
+      - name: sectors
+        label: Sectors
+        file: src/data/sectors.json
+        format: json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - name: sectors
+            label: Sector pages
+            hint: Changing the "web address" changes the page URL, so avoid this once the site is live.
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: slug, label: Web address (no spaces), widget: string }
+              - { name: name, label: Sector name, widget: string }
+              - { name: seoTitle, label: Google title, widget: string }
+              - { name: seoDescription, label: Google description, widget: text }
+              - { name: summary, label: One-line summary, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - { name: needs, label: Where we can help, widget: list, field: { name: need, label: Item, widget: string } }
+              - { name: entryProject, label: Suggested first project, widget: string }
+
+      - name: how-we-work
+        label: How we work & FAQs
+        file: src/data/how-we-work.json
+        format: json
+        fields:
+          - { name: seoTitle, label: Google title, widget: string }
+          - { name: seoDescription, label: Google description, widget: text }
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - name: steps
+            label: Steps
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Step name, widget: string }
+              - { name: description, label: Description, widget: text }
+          - { name: principlesHeading, label: Principles heading, widget: string }
+          - name: principles
+            label: Principles
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: description, label: Description, widget: text }
+          - name: faqs
+            label: FAQs
+            widget: list
+            summary: '{{fields.question}}'
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Answer, widget: text }
+
+      - name: about
+        label: About page
+        file: src/data/about.json
+        format: json
+        fields:
+          - { name: seoTitle, label: Google title, widget: string }
+          - { name: seoDescription, label: Google description, widget: text }
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: photo, label: Photo of Emily, widget: image, required: false, hint: A portrait photo works best. It only appears once added. }
+          - { name: photoAlt, label: Photo description (for accessibility and Google), widget: string }
+          - { name: founderStory, label: Emily's story, widget: text, required: false, hint: Leave a blank line between paragraphs. Only appears once added. }
+          - { name: whyHeading, label: '"Why Enovate exists" heading', widget: string }
+          - { name: whyText, label: Why Enovate exists, widget: text }
+          - { name: positioning, label: Positioning statement, widget: text }
+          - { name: valuesHeading, label: Values heading, widget: string }
+          - name: values
+            label: Values
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: description, label: Description, widget: text }
+
+      - name: contact
+        label: Contact page
+        file: src/data/contact.json
+        format: json
+        fields:
+          - { name: seoTitle, label: Google title, widget: string }
+          - { name: seoDescription, label: Google description, widget: text }
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: formHeading, label: Form heading, widget: string }
+          - { name: thankYouHeading, label: Thank-you page heading, widget: string }
+          - { name: thankYouText, label: Thank-you page text, widget: text }

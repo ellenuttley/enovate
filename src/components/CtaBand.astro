@@ -1,0 +1,29 @@
+---
+import site from '../data/site.json';
+import BookButton from './BookButton.astro';
+
+interface Props { heading?: string; text?: string }
+const {
+  heading = 'Ready to make your business feel easier to run?',
+  text = `Book a discovery conversation and tell us what is getting in the way. ${site.locationDetail}`,
+} = Astro.props;
+---
+
+<section class="section section--dark cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>{heading}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="btn-row">
+      <BookButton variant="light" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band { background: linear-gradient(135deg, var(--purple-700), var(--purple-900)); }
+  .cta-inner { display: grid; gap: 24px; align-items: center; }
+  @media (min-width: 860px) { .cta-inner { grid-template-columns: 1fr auto; gap: 48px; } }
+  .cta-inner p { margin: 0; max-width: 620px; }
+</style>

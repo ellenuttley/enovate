@@ -1,0 +1,20 @@
+---
+import site from '../data/site.json';
+
+interface Props {
+  variant?: 'primary' | 'light' | 'outline';
+}
+const { variant = 'primary' } = Astro.props;
+
+// Until Emily has an online booking link, the button goes to the contact form.
+const external = Boolean(site.bookingUrl);
+const href = site.bookingUrl || '/contact/';
+---
+
+<a
+  class={`btn btn--${variant}`}
+  href={href}
+  {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+>
+  {site.bookingButtonText}
+</a>

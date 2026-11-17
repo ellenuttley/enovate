@@ -1,0 +1,31 @@
+{
+  "seoTitle": "About Enovate Advisory Solutions | Founded by Emily Passmore",
+  "seoDescription": "Enovate Advisory Solutions is a founder-led business transformation and operational solutions consultancy based in South Yorkshire, founded by Emily Passmore.",
+  "heading": "About Enovate",
+  "intro": "Enovate Advisory Solutions is a practical business transformation and operational solutions consultancy for growing organisations, small-to-medium-sized enterprises (SMEs), charities and regulated practices. It was founded by Emily Passmore.",
+  "photo": "",
+  "photoAlt": "Emily Passmore, founder of Enovate Advisory Solutions",
+  "founderStory": "",
+  "whyHeading": "Why Enovate exists",
+  "whyText": "Growing businesses often reach a point where informal ways of working stop being enough. Information is spread across people and systems, responsibilities are unclear, customer follow-up becomes inconsistent and managers spend too much time firefighting. The business may know something needs to change but lack the time, capacity or specialist support to make the improvement happen. Enovate is designed to bridge that gap.",
+  "positioning": "Enovate helps growing organisations make their operations work better — combining clear thinking, practical implementation and a supported handover so improvements last.",
+  "valuesHeading": "How we do things",
+  "values": [
+    {
+      "name": "Practical",
+      "description": "Hands-on implementation alongside clear thinking, so improvements actually happen."
+    },
+    {
+      "name": "Proportionate",
+      "description": "Structure without unnecessary bureaucracy, sized to your business."
+    },
+    {
+      "name": "Plain-speaking",
+      "description": "Simple, jargon-free support that makes business feel easier."
+    },
+    {
+      "name": "Built to last",
+      "description": "We build your capability and independence, not long-term dependency."
+    }
+  ]
+}

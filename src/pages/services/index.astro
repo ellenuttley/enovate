@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import services from '../../data/services.json';
+---
+
+<BaseLayout title={services.seoTitle} description={services.seoDescription}>
+  <PageHero
+    eyebrow="Enovate Advisory Solutions"
+    title={services.heading}
+    lead={services.intro}
+    crumbs={[{ label: 'Services' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--3">
+        {
+          services.pages.map((p) => (
+            <a class="card card--link" href={`/services/${p.slug}/`}>
+              <h2 class="h3">{p.title}</h2>
+              <p>{p.summary}</p>
+              <ul class="tick-list">
+                {p.services.map((s) => <li>{s.name}</li>)}
+              </ul>
+              <span class="card__more">Find out more →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container narrow">
+      <h2>{services.approachHeading}</h2>
+      <p class="lead">{services.approachText}</p>
+      <p>Need hands-on admin or coordination support as well? <a href="/business-services/">See Enovate Business Services</a>.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .h3 { font-size: 1.3rem; }
+  .card .tick-list { margin-top: 16px; }
+</style>

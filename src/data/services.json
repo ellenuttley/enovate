@@ -1,0 +1,74 @@
+{
+  "seoTitle": "Advisory Services for Growing Businesses | Enovate Advisory Solutions",
+  "seoDescription": "Operational reviews, process and service design, systems implementation, governance, documentation, project delivery and hypercare for SMEs in South Yorkshire.",
+  "heading": "Advisory services",
+  "intro": "Enovate Advisory Solutions combines structured advisory work with hands-on implementation, so you are not left with a report and a list of recommendations to deliver alone. We help you identify operational friction, design proportionate improvements, put workable systems and processes in place, support your people through the change, and transition the result into sustainable Business As Usual (BAU).",
+  "approachHeading": "Defined outcomes, not open-ended hours",
+  "approachText": "Short-term, outcome-led engagements are our preferred model. We sell defined outcomes, deliverables and handovers, through fixed-scope projects and project sprints, rather than presenting every service as an hourly task.",
+  "pages": [
+    {
+      "slug": "operational-review",
+      "menuTitle": "Operational review",
+      "title": "Operational review & health check",
+      "seoTitle": "Business Process Review & Operational Health Check | Enovate Advisory",
+      "seoDescription": "A practical operational review for growing businesses: discovery conversations, workflow review and a prioritised improvement roadmap. Based in South Yorkshire.",
+      "summary": "Find out where the friction is, and what to fix first.",
+      "intro": "Information spread across people and systems, unclear responsibilities, inconsistent customer follow-up and managers spending too much time firefighting are all signs that informal ways of working have stopped being enough. An operational review gives you a clear, prioritised picture of what to improve.",
+      "services": [
+        {
+          "name": "Operational review & health check",
+          "description": "Discovery conversations; review of current workflows, roles, hand-offs and pain points; prioritised findings report and improvement roadmap."
+        }
+      ],
+      "outcome": "A clear view of where time is lost and a prioritised roadmap of practical improvements."
+    },
+    {
+      "slug": "process-and-systems",
+      "menuTitle": "Process & systems",
+      "title": "Process design, systems & documentation",
+      "seoTitle": "Process Improvement & Systems Implementation Support | Enovate Advisory",
+      "seoDescription": "Process mapping, workflow redesign, CRM and tool implementation support, SOPs and operational governance for SMEs, charities and regulated practices.",
+      "summary": "Clearer workflows, the right tools set up properly, and procedures people actually use.",
+      "intro": "When processes have grown organically, or the business relies too heavily on individual knowledge, we redesign practical workflows and create usable documentation, so the way you work is clear, repeatable and easy to hand over.",
+      "services": [
+        {
+          "name": "Process & service design",
+          "description": "Current-state and future-state process maps; practical workflows; roles and responsibilities; escalation routes; measures and controls."
+        },
+        {
+          "name": "Systems & implementation support",
+          "description": "Requirements clarification; tool selection support (invoicing, CRM, task management); configuration coordination; implementation planning; user guidance and adoption support."
+        },
+        {
+          "name": "Operational governance",
+          "description": "Ownership models, decision routes, action and risk tracking, meeting rhythms, reporting and management information."
+        },
+        {
+          "name": "Documentation & knowledge",
+          "description": "SOPs, work instructions, checklists, onboarding materials, knowledge structures and document ownership."
+        }
+      ],
+      "outcome": "Clearer, repeatable processes that save time and cut errors, with less reliance on informal knowledge."
+    },
+    {
+      "slug": "project-delivery-hypercare",
+      "menuTitle": "Project delivery & hypercare",
+      "title": "Project delivery, hypercare & BAU handover",
+      "seoTitle": "Change & Implementation Support for SMEs | Enovate Advisory",
+      "seoDescription": "Time-limited project delivery and hands-on hypercare that embeds change and hands over to Business As Usual, with clear exit criteria.",
+      "summary": "Change that is delivered, embedded and handed over, not left half-finished.",
+      "intro": "A new system or change has been introduced but is not embedded? Or the business needs improvement but cannot justify a permanent senior hire? We provide time-limited specialist project support with defined outputs and clear exit criteria, then stay alongside your team until the new way of working is stable.",
+      "services": [
+        {
+          "name": "Project delivery & change",
+          "description": "Defined project plan, milestones, stakeholder coordination, issue management, implementation and closure."
+        },
+        {
+          "name": "Hypercare & BAU transition",
+          "description": "Dedicated post-implementation support period, shoulder-to-shoulder live troubleshooting, team coaching, handover pack, named owners and exit criteria."
+        }
+      ],
+      "outcome": "Confident adoption, stable Business As Usual (BAU), and access to high-level capability exactly when it is needed."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../data/site.json';
+
+// DRAFT: Emily should check this with her accountant/adviser and add her
+// ICO registration number and contact email before launch.
+---
+
+<BaseLayout title="Privacy Policy | Enovate Advisory Solutions" description="How Enovate Advisory Solutions collects and uses personal information sent through this website.">
+  <PageHero title="Privacy policy" crumbs={[{ label: 'Privacy policy' }]} showButton={false} />
+  <section class="section">
+    <div class="container narrow prose">
+      <h2>Who we are</h2>
+      <p>This website is run by {site.businessName}, {site.location.toLowerCase()}. Enovate Business Services is a service of {site.businessName}.</p>
+      {site.email && <p>You can contact us about your data at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>}
+
+      <h2>What we collect</h2>
+      <p>When you use our contact form we collect the details you choose to give us: your name, email address, and optionally your phone number, organisation and message.</p>
+
+      <h2>How we use it</h2>
+      <p>We use these details only to reply to your enquiry and, if you become a client, to deliver our services. We do not sell your information or use it for unrelated marketing.</p>
+
+      <h2>Where it is stored</h2>
+      <p>Form submissions are processed by our website host, Netlify, and sent to us by email. We keep enquiry details only for as long as we need them to respond and for our business records.</p>
+
+      <h2>Cookies and analytics</h2>
+      <p>This website does not use advertising or tracking cookies.</p>
+
+      <h2>Your rights</h2>
+      <p>Under UK data protection law you can ask to see, correct or delete the personal information we hold about you. You can also complain to the Information Commissioner's Office (ICO) at <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose h2 { font-size: 1.35rem; margin-top: 1.6em; }
+</style>

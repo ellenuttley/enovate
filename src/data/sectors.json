@@ -1,0 +1,72 @@
+{
+  "heading": "Sectors we work with",
+  "intro": "We work with growing SMEs, owner-led businesses, regulated practices, field services and social enterprises that have operational complexity but not all the specialist capacity they need in-house.",
+  "sectors": [
+    {
+      "slug": "care-community-social-enterprise",
+      "name": "Care, community & social enterprise",
+      "seoTitle": "Operations Support for Charities, Care & Social Enterprises | Enovate",
+      "seoDescription": "Practical operational support for care providers, charities and social enterprises: onboarding, rotas, service documentation, governance records and audit readiness.",
+      "summary": "Onboarding, rotas, documentation and audit readiness.",
+      "intro": "Care providers, community organisations and social enterprises carry real operational complexity, often without the in-house capacity to keep improving how things run. We help bring structure without unnecessary bureaucracy.",
+      "needs": [
+        "Staff and volunteer onboarding coordination",
+        "Rotas",
+        "Service documentation",
+        "Governance records",
+        "Process consistency",
+        "Audit readiness"
+      ],
+      "entryProject": "Operational documentation and onboarding review."
+    },
+    {
+      "slug": "regulated-professional-services",
+      "name": "Regulated professional services",
+      "seoTitle": "Client Onboarding & Workflow Support for Regulated Practices | Enovate",
+      "seoDescription": "Client onboarding, case and matter workflow coordination, KYC tracking and document control for regulated professional services firms.",
+      "summary": "Client onboarding, workflows, KYC tracking and document control.",
+      "intro": "Regulated practices need client journeys that are consistent, well documented and easy to evidence. We help streamline the administration around your professional work so your team can focus on clients.",
+      "needs": [
+        "Client onboarding administration",
+        "Matter or case workflow coordination",
+        "Verification and KYC tracking",
+        "Document control",
+        "Appointment processes"
+      ],
+      "entryProject": "Client journey and workflow improvement sprint."
+    },
+    {
+      "slug": "field-services-trades",
+      "name": "Field services, utilities & trades",
+      "seoTitle": "Scheduling & Job Process Support for Trades and Field Services | Enovate",
+      "seoDescription": "Practical process improvement for field services, utilities and trades businesses: scheduling, dispatch, customer confirmations and office-to-field hand-offs.",
+      "summary": "Scheduling, dispatch and office-to-field hand-offs.",
+      "intro": "When jobs move between the office and the field, small gaps in scheduling, confirmations and records quickly add up. We help you tighten the whole job lifecycle so fewer things slip through.",
+      "needs": [
+        "Scheduling and dispatch",
+        "Customer confirmations",
+        "Parts coordination",
+        "Job completion records",
+        "Hand-offs between office and field teams"
+      ],
+      "entryProject": "Job lifecycle and scheduling process review."
+    },
+    {
+      "slug": "events-live-experiences",
+      "name": "Live experiences, workshops & events",
+      "seoTitle": "Event Coordination & Operations Support in South Yorkshire | Enovate",
+      "seoDescription": "Event operations playbooks and hands-on event coordination: venues, suppliers, attendee communications, briefing materials and day-of logistics.",
+      "summary": "Venues, suppliers, attendee comms and day-of logistics.",
+      "intro": "Successful events depend on a lot of moving parts coming together on the day. We can build a repeatable event operations playbook, or coordinate a specific event for you.",
+      "needs": [
+        "Venue and supplier coordination",
+        "Attendee communications",
+        "Briefing materials",
+        "Event operations",
+        "Tech checks",
+        "Post-event action notes"
+      ],
+      "entryProject": "Event operations playbook or event coordination project."
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+---
+import site from '../data/site.json';
+import services from '../data/services.json';
+import sectors from '../data/sectors.json';
+import BookButton from './BookButton.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+
+const nav = [
+  {
+    label: 'Services',
+    href: '/services/',
+    children: services.pages.map((p) => ({ label: p.menuTitle, href: `/services/${p.slug}/` })),
+  },
+  { label: 'Business Services', href: '/business-services/' },
+  {
+    label: 'Sectors',
+    href: '/sectors/',
+    children: sectors.sectors.map((s) => ({ label: s.name, href: `/sectors/${s.slug}/` })),
+  },
+  { label: 'How we work', href: '/how-we-work/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label={`${site.businessName} home`}>
+      <img src="/images/enovate-logo.webp" alt="Enovate Advisory Solutions and Business Services" width="486" height="127" />
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-toggle__bars" aria-hidden="true"></span>
+      <span class="menu-toggle__label">Menu</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul class="nav-list">
+        {
+          nav.map((item) => (
+            <li class={item.children ? 'has-sub' : undefined}>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+              {item.children && (
+                <ul class="sub-nav">
+                  {item.children.map((c) => (
+                    <li>
+                      <a href={c.href} aria-current={path === c.href ? 'page' : undefined}>
+                        {c.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="nav-cta"><BookButton /></div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+    document.body.classList.toggle('nav-open', !open);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav?.classList.contains('is-open')) toggle?.click();
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 96%);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+  .logo img { height: 46px; width: auto; }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--purple-700);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .menu-toggle__bars, .menu-toggle__bars::before, .menu-toggle__bars::after {
+    display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; transition: transform 0.2s;
+  }
+  .menu-toggle__bars::before, .menu-toggle__bars::after { content: ''; position: absolute; left: 0; }
+  .menu-toggle__bars::before { top: -6px; }
+  .menu-toggle__bars::after { top: 6px; }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__bars { background: transparent; }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__bars::before { transform: translateY(6px) rotate(45deg); }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__bars::after { transform: translateY(-6px) rotate(-45deg); }
+
+  /* Mobile menu */
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+    padding: 8px var(--gutter) 24px;
+    box-shadow: var(--shadow);
+  }
+  .site-nav.is-open { display: block; }
+  .nav-list { list-style: none; margin: 0; padding: 0; }
+  .nav-list > li { border-bottom: 1px solid var(--line); }
+  .nav-list a {
+    display: block;
+    padding: 14px 4px;
+    color: var(--purple-700);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .nav-list a[aria-current='page'] { color: var(--green-700); }
+  .sub-nav { list-style: none; margin: -6px 0 10px; padding: 0 0 0 14px; border-left: 2px solid var(--green-100); }
+  .sub-nav a { padding: 9px 4px; font-weight: 600; color: var(--ink-soft); }
+  .nav-cta { padding-top: 20px; }
+  .nav-cta :global(.btn) { width: 100%; }
+
+  /* Desktop menu */
+  @media (min-width: 1100px) {
+    .menu-toggle { display: none; }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: static;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      background: none;
+      max-height: none;
+      overflow: visible;
+    }
+    .nav-list { display: flex; gap: 2px; }
+    .nav-list > li { border: 0; position: relative; }
+    .nav-list > li > a { padding: 10px 11px; font-size: 0.95rem; border-radius: 8px; }
+    .nav-list > li > a:hover { background: var(--purple-50); }
+    .sub-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 280px;
+      margin: 0;
+      padding: 8px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .has-sub:hover .sub-nav, .has-sub:focus-within .sub-nav { display: block; }
+    .sub-nav a { border-radius: 8px; padding: 10px 12px; }
+    .sub-nav a:hover { background: var(--purple-50); color: var(--purple-700); }
+    .nav-cta { padding: 0; }
+    .nav-cta :global(.btn) { width: auto; min-height: 44px; padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+  }
+
+  @media (max-width: 380px) {
+    .logo img { height: 38px; }
+    .menu-toggle__label { display: none; }
+  }
+</style>
+
+<style is:global>
+  @media (max-width: 1099px) { body.nav-open { overflow: hidden; } }
+</style>

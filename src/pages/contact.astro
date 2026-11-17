@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import contact from '../data/contact.json';
+import site from '../data/site.json';
+import services from '../data/services.json';
+---
+
+<BaseLayout title={contact.seoTitle} description={contact.seoDescription}>
+  <PageHero eyebrow="Contact" title={contact.heading} lead={contact.intro} crumbs={[{ label: 'Contact' }]} showButton={false} />
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="card form-card">
+        <h2 class="h3">{contact.formHeading}</h2>
+        <!-- Netlify Forms picks this form up automatically and emails each submission. -->
+        <form name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website">
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="visually-hidden">
+            <label>Leave this empty: <input name="company-website" tabindex="-1" autocomplete="off" /></label>
+          </p>
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone number <span class="optional">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="organisation">Business or organisation <span class="optional">(optional)</span></label>
+            <input id="organisation" name="organisation" type="text" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="interest">What can we help with?</label>
+            <select id="interest" name="interest">
+              <option value="Not sure yet">Not sure yet</option>
+              {services.pages.map((p) => <option value={p.title}>{p.title}</option>)}
+              <option value="Business Services support plan">Business Services support plan</option>
+              <option value="Project sprint">Project sprint</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Tell us a little about your business and what's getting in the way</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+          <div class="field">
+            <label for="contact-preference">How would you prefer we contact you?</label>
+            <select id="contact-preference" name="contact-preference">
+              <option>Email</option>
+              <option>Phone</option>
+              <option>Video call</option>
+            </select>
+          </div>
+          <p class="privacy-note">We will only use your details to reply to your enquiry. See our <a href="/privacy/">privacy policy</a>.</p>
+          <button class="btn btn--primary" type="submit">Send message</button>
+        </form>
+      </div>
+
+      <aside class="contact-side">
+        <div class="card">
+          <h2 class="h3">Book a discovery call</h2>
+          {
+            site.bookingUrl ? (
+              <>
+                <p>Choose a time that suits you for a discovery conversation.</p>
+                <a class="btn btn--primary" href={site.bookingUrl} target="_blank" rel="noopener">{site.bookingButtonText}</a>
+              </>
+            ) : (
+              <p>Send a message using the form and we will be in touch to arrange a discovery conversation at a time that suits you.</p>
+            )
+          }
+        </div>
+        <div class="card">
+          <h2 class="h3">Where we work</h2>
+          <p>{site.locationDetail}</p>
+          {site.email && <p><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>}
+          {site.phone && <p><strong>Phone:</strong> <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>}
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid { display: grid; gap: 28px; align-items: start; }
+  @media (min-width: 960px) { .contact-grid { grid-template-columns: 1.4fr 1fr; gap: 40px; } }
+  .contact-side { display: grid; gap: 20px; }
+  .h3 { font-size: 1.35rem; }
+  .field { display: grid; gap: 6px; margin-bottom: 18px; }
+  label { font-weight: 700; color: var(--purple-700); font-size: 0.97rem; }
+  .optional { font-weight: 500; color: var(--ink-soft); }
+  input, select, textarea {
+    font: inherit;
+    font-size: 1rem; /* 16px+ stops iPhones zooming in on focus */
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #cdc8d8;
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--ink);
+  }
+  textarea { resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid rgb(18 147 142 / 35%); border-color: var(--teal-600); }
+  .privacy-note { font-size: 0.9rem; color: var(--ink-soft); }
+  form .btn { width: 100%; }
+  @media (min-width: 600px) { form .btn { width: auto; } }
+</style>
