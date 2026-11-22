@@ -19,10 +19,10 @@ From now on, every change pushed to `main` (including Emily's edits in the admin
 
 The contact form is already built to work with Netlify Forms.
 
-1. Go to **Project configuration → Forms** (or the **Forms** tab) and click **Enable form detection**, if it isn't on already.
-2. Trigger a new deploy: **Deploys → Trigger deploy → Deploy site**. Netlify only notices the form after a deploy.
-3. Go to **Project configuration → Notifications → Emails and webhooks → Form submission notifications → Add notification → Email notification**.
-4. Choose the `contact` form and enter the email address Emily wants enquiries sent to. You can use her personal email for now and change it once her domain email exists.
+1. In your project, click **Forms** in the left-hand menu. It's its own item, not inside Project configuration. Click **Enable form detection**.
+2. Trigger a new deploy: **Deploys → Trigger deploy → Deploy site**. Netlify only notices the form after a deploy, and the `contact` form will then appear on the Forms page.
+3. Still in **Forms**, go to **Submission notifications** and click **Add notification → Email notification**.
+4. Choose the `contact` form and enter the email address Emily wants enquiries sent to. You can use her personal email for now and change it once her domain email exists. If the address isn't a member of your Netlify team, Netlify emails it a confirmation link first, and nothing is sent until that link is clicked.
 5. Test it: fill in the form on the live site. The submission appears under **Forms**, and the email arrives within a few minutes. Check the spam folder the first time.
 
 Spam protection is already built in (a hidden "honeypot" field). If spam becomes a problem, you can turn on reCAPTCHA in the form settings later.
