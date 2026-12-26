@@ -1,0 +1,12 @@
+# Old URLs from before brand v1.9. Netlify matches these with or without the trailing slash.
+/coaching/many-minds/                 /enovate-many-minds/              301
+/services/pulse-check/                /projects-and-implementation/     301
+/services/operational-review/         /projects-and-implementation/     301
+/services/project-delivery-hypercare/ /projects-and-implementation/     301
+/services/projects/                   /projects-and-implementation/     301
+/services/process-and-systems/        /projects-and-implementation/     301
+/coaching/steady-hand/                /projects-and-implementation/     301
+/coaching/                            /projects-and-implementation/     301
+/support-desk/                        /business-services/               301
+/services/growth-partner/             /business-services/               301
+/privacy/                             /privacy-policy/                  301
