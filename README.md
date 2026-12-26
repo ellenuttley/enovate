@@ -14,13 +14,25 @@ All wording on the site is in `src/data/*.json`. Emily edits these through the a
 | --- | --- |
 | `site.json` | Business details, email, phone, booking link, areas served |
 | `home.json` | Home page |
-| `services.json` | Advisory services overview and the three service pages |
-| `business-services.json` | Business Services page and support plan prices |
+| `shared.json` | Sections used on several pages: support gap, when to call us, business lead, how pricing works, closing call to action |
+| `areas.json` | The three areas (strip, cards, footer) |
+| `what-we-do.json` | What we do page (`/services/`) |
+| `enovate-many-minds.json`, `projects-and-implementation.json`, `business-services.json` | The three area pages |
 | `sectors.json` | The four sector pages |
-| `how-we-work.json` | Process steps, principles and FAQs |
-| `about.json` | About page, including the photo and founder story slots |
+| `how-we-work.json` | Five steps and FAQs |
+| `about.json`, `our-story.json` | About page and the founder letter |
 | `contact.json` | Contact and thank-you pages |
 | `proof.json` | Testimonials and case studies (hidden until added) |
+
+The privacy and cookie policies are in `src/pages/privacy-policy.astro` and `src/pages/cookie-policy.astro`. Company details in them come from `site.json`, and show as a TODO until filled in.
+
+## House rules (brand v1.9)
+
+- **No figures.** The site never shows what anything costs, anywhere. "How pricing works" explains it in words.
+- Always write "Enovate Many Minds" in full.
+- Colours live only in `src/styles/enovate-brand-tokens.css`. Logos, icons and the share image are in `public/brand/` and the root of `public/`.
+- Old URLs redirect in `public/_redirects`.
+- Visitors get no cookies. Don't add a tracking or booking script without redoing the cookie audit and adding a consent banner if it needs one.
 
 ## Run it locally
 

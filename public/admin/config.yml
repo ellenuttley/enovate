@@ -11,9 +11,10 @@ backend:
 # Uncomment to test the editor locally with `npx decap-server`
 # local_backend: true
 
+# TODO: confirm which domain is live, then update both lines below if it isn't this one.
 site_url: https://enovateadvisory.co.uk
 display_url: https://enovateadvisory.co.uk
-logo_url: /images/enovate-logo.webp
+logo_url: /brand/logos/logo5-compact.svg
 locale: en
 
 media_folder: public/images/uploads
@@ -29,22 +30,85 @@ collections:
         file: src/data/site.json
         format: json
         fields:
-          - { name: businessName, label: Business name, widget: string }
-          - { name: founder, label: Founder, widget: string }
-          - { name: tagline, label: Tagline, widget: string }
-          - { name: email, label: Contact email (shown on the site), widget: string, required: false }
-          - { name: phone, label: Phone number (shown on the site), widget: string, required: false }
-          - name: bookingUrl
-            label: Booking link (e.g. Calendly)
-            hint: Leave empty and the "Book a discovery call" buttons go to the contact form instead.
+          - name: businessName
+            label: Business name
+            widget: string
+          - name: legalName
+            label: Registered company name
+            widget: string
+          - name: companyNumber
+            label: Company number
+            widget: string
+          - name: registeredOffice
+            label: Registered office address
+            widget: text
+            required: false
+            hint: Required by law on a limited company website. Shows as a TODO until filled in.
+          - name: icoNumber
+            label: ICO registration number
             widget: string
             required: false
-          - { name: bookingButtonText, label: Booking button text, widget: string }
-          - { name: location, label: Short location line, widget: string }
-          - { name: locationDetail, label: Where you work (full sentence), widget: text }
-          - { name: areasServed, label: Areas served (for search engines), widget: list, field: { name: area, label: Area, widget: string } }
-          - { name: promise, label: The Enovate promise (footer), widget: text }
-          - { name: linkedinUrl, label: LinkedIn page link, widget: string, required: false }
+            hint: Shows as a TODO on the privacy policy until filled in.
+          - name: privacyEmail
+            label: Privacy contact email
+            widget: string
+            required: false
+            hint: Shows as a TODO on the privacy and cookie policies until filled in.
+          - name: emailProvider
+            label: Email provider name (privacy policy)
+            widget: string
+            required: false
+          - name: bookingTool
+            label: Booking tool name (privacy policy)
+            widget: string
+            required: false
+            hint: Only needed if you add a booking link below.
+          - name: policiesUpdated
+            label: Privacy and cookie policy "last updated" date
+            widget: string
+          - name: email
+            label: Contact email (shown on the site)
+            widget: string
+            required: false
+          - name: phone
+            label: Phone number (shown on the site)
+            widget: string
+            required: false
+          - name: bookingUrl
+            label: Booking link (e.g. Calendly)
+            widget: string
+            required: false
+            hint: Leave empty and the "Book a free call" buttons go to the contact form instead.
+          - name: bookingButtonText
+            label: Booking button text
+            widget: string
+          - name: line
+            label: Footer line
+            widget: string
+          - name: description
+            label: Footer second line
+            widget: text
+          - name: places
+            label: Places line
+            widget: string
+          - name: areasServed
+            label: Areas served (for search engines)
+            widget: list
+            field:
+              name: item
+              label: Area
+              widget: string
+          - name: promises
+            label: Footer promises
+            widget: list
+            field:
+              name: item
+              label: Promise
+              widget: string
+          - name: linkedinUrl
+            label: LinkedIn page link
+            widget: string
+            required: false
 
   - name: proof
     label: Testimonials & case studies
@@ -98,180 +162,733 @@ collections:
         file: src/data/home.json
         format: json
         fields:
-          - { name: seoTitle, label: Google title, hint: About 50–60 characters, widget: string }
-          - { name: seoDescription, label: Google description, hint: About 140–160 characters, widget: text }
-          - { name: heroEyebrow, label: Small text above headline, widget: string }
-          - { name: heroHeadline, label: Headline, widget: string }
-          - { name: heroSubheadline, label: Sub-headline, widget: text }
-          - { name: leadParagraph, label: Intro paragraph, widget: text }
-          - { name: problemsHeading, label: Problems heading, widget: string }
-          - { name: problemsIntro, label: Problems intro, widget: text }
-          - name: problems
-            label: Problems we solve
-            widget: list
-            summary: '{{fields.challenge}}'
-            fields:
-              - { name: challenge, label: Client challenge, widget: string }
-              - { name: response, label: Enovate response, widget: text }
-              - { name: outcome, label: Intended outcome, widget: string }
-          - { name: waysHeading, label: '"Two ways we can help" heading', widget: string }
-          - { name: easyHeading, label: EAS+Y heading, widget: string }
-          - { name: easyText, label: EAS+Y text, widget: text }
-
-      - name: services
-        label: Advisory services
-        file: src/data/services.json
+        - name: seoTitle
+          label: Google title
+          widget: string
+          hint: About 50–60 characters
+        - name: seoDescription
+          label: Google description
+          widget: text
+          hint: Under 155 characters, no prices
+        - name: eyebrow
+          label: Small text above heading
+          widget: string
+        - name: heading
+          label: Heading
+          widget: string
+        - name: headingAccent
+          label: Highlighted words in the heading
+          widget: string
+          required: false
+          hint: Copy one short phrase exactly as it appears in the heading.
+        - name: text
+          label: Text
+          widget: text
+        - name: peopleHeading
+          label: '"The people we work for" heading'
+          widget: string
+        - name: peopleText
+          label: '"The people we work for" text'
+          widget: text
+        - name: peopleLine
+          label: '"The people we work for" bold line'
+          widget: text
+      - name: shared
+        label: Sections used on several pages
+        file: src/data/shared.json
         format: json
         fields:
-          - { name: seoTitle, label: Google title (services overview), widget: string }
-          - { name: seoDescription, label: Google description (services overview), widget: text }
-          - { name: heading, label: Heading, widget: string }
-          - { name: intro, label: Intro, widget: text }
-          - { name: approachHeading, label: Approach heading, widget: string }
-          - { name: approachText, label: Approach text, widget: text }
-          - name: pages
-            label: Service pages
-            hint: Changing the "web address" changes the page URL, so avoid this once the site is live.
+        - name: gap
+          label: The support gap
+          widget: object
+          collapsed: true
+          fields:
+          - name: heading
+            label: Heading
+            widget: string
+          - name: largeHeading
+            label: Left card heading
+            widget: string
+          - name: smallHeading
+            label: Right card heading
+            widget: string
+          - name: pairs
+            label: Matching pairs
             widget: list
-            summary: '{{fields.title}}'
+            summary: '{{fields.large}}'
+            min: 5
+            max: 5
             fields:
-              - { name: slug, label: Web address (no spaces), widget: string }
-              - { name: menuTitle, label: Menu title, widget: string }
-              - { name: title, label: Page title, widget: string }
-              - { name: seoTitle, label: Google title, widget: string }
-              - { name: seoDescription, label: Google description, widget: text }
-              - { name: summary, label: One-line summary, widget: string }
-              - { name: intro, label: Intro, widget: text }
-              - name: services
-                label: Services on this page
-                widget: list
-                summary: '{{fields.name}}'
-                fields:
-                  - { name: name, label: Name, widget: string }
-                  - { name: description, label: Description, widget: text }
-              - { name: outcome, label: The outcome, widget: text }
-
-      - name: business-services
-        label: Business Services & prices
-        file: src/data/business-services.json
-        format: json
-        fields:
-          - { name: seoTitle, label: Google title, widget: string }
-          - { name: seoDescription, label: Google description, widget: text }
-          - { name: heading, label: Heading, widget: string }
-          - { name: subheading, label: Small text above heading, widget: string }
-          - { name: intro, label: Intro, widget: text }
-          - { name: availabilityNote, label: Availability note, widget: text }
-          - { name: areasHeading, label: Support areas heading, widget: string }
-          - name: areas
-            label: Support areas
+            - name: large
+              label: Large organisation
+              widget: string
+            - name: small
+              label: Small business
+              widget: string
+          - name: line
+            label: Line underneath
+            widget: text
+        - name: moments
+          label: When to call us
+          widget: object
+          collapsed: true
+          fields:
+          - name: heading
+            label: Heading
+            widget: string
+          - name: items
+            label: Moments
+            widget: list
+            summary: '{{fields.quote}}'
+            fields:
+            - name: quote
+              label: Quote
+              widget: string
+            - name: text
+              label: Text
+              widget: text
+          - name: suppliers
+            label: Software suppliers line
+            widget: string
+          - name: advisers
+            label: Advisers line
+            widget: string
+          - name: middle
+            label: Missing middle line
+            widget: text
+        - name: hands
+          label: Your business stays in your hands
+          widget: object
+          collapsed: true
+          fields:
+          - name: heading
+            label: Heading
+            widget: string
+          - name: text
+            label: Text
+            widget: text
+            hint: Put **two stars** around words to make them bold.
+          - name: leadHeading
+            label: Business lead heading
+            widget: string
+          - name: lead
+            label: Business lead points
+            widget: list
+            field:
+              name: item
+              label: Item
+              widget: string
+          - name: enovateHeading
+            label: Enovate heading
+            widget: string
+          - name: enovate
+            label: Enovate points
+            widget: list
+            field:
+              name: item
+              label: Item
+              widget: string
+          - name: quote
+            label: Pull quote
+            widget: text
+        - name: pricing
+          label: How pricing works (never add figures)
+          widget: object
+          collapsed: true
+          fields:
+          - name: eyebrow
+            label: Small text above heading
+            widget: string
+          - name: heading
+            label: Heading
+            widget: string
+          - name: text
+            label: Text
+            widget: text
+          - name: cards
+            label: Cards
             widget: list
             summary: '{{fields.name}}'
             fields:
-              - { name: name, label: Name, widget: string }
-              - { name: description, label: Description, widget: text }
-          - { name: plansHeading, label: Plans heading, widget: string }
-          - { name: plansIntro, label: Plans intro, widget: text }
-          - name: plans
-            label: Support plans
+            - name: name
+              label: Name
+              widget: string
+            - name: description
+              label: Description
+              widget: text
+          - name: ticks
+            label: Tick list
             widget: list
-            summary: '{{fields.name}} – {{fields.price}}'
-            fields:
-              - { name: name, label: Plan name, widget: string }
-              - { name: price, label: Price (e.g. "From £525"), widget: string }
-              - { name: period, label: Price note (e.g. "per month + VAT"), widget: string, required: false }
-              - { name: capacity, label: Hours / capacity, widget: string }
-              - { name: description, label: Description, widget: text }
-              - { name: idealFor, label: Ideal for, widget: string }
-              - { name: featured, label: Highlight this plan, widget: boolean, default: false }
-
-      - name: sectors
-        label: Sectors
-        file: src/data/sectors.json
-        format: json
-        fields:
-          - { name: heading, label: Heading, widget: string }
-          - { name: intro, label: Intro, widget: text }
-          - name: sectors
-            label: Sector pages
-            hint: Changing the "web address" changes the page URL, so avoid this once the site is live.
+            field:
+              name: item
+              label: Item
+              widget: string
+        - name: hire
+          label: New hire or new skill set
+          widget: object
+          collapsed: true
+          fields:
+          - name: heading
+            label: Heading
+            widget: string
+          - name: text
+            label: Text
+            widget: text
+          - name: hireHeading
+            label: Left card heading
+            widget: string
+          - name: hire
+            label: Left card points
             widget: list
-            summary: '{{fields.name}}'
-            fields:
-              - { name: slug, label: Web address (no spaces), widget: string }
-              - { name: name, label: Sector name, widget: string }
-              - { name: seoTitle, label: Google title, widget: string }
-              - { name: seoDescription, label: Google description, widget: text }
-              - { name: summary, label: One-line summary, widget: string }
-              - { name: intro, label: Intro, widget: text }
-              - { name: needs, label: Where we can help, widget: list, field: { name: need, label: Item, widget: string } }
-              - { name: entryProject, label: Suggested first project, widget: string }
-
-      - name: how-we-work
-        label: How we work & FAQs
-        file: src/data/how-we-work.json
-        format: json
-        fields:
-          - { name: seoTitle, label: Google title, widget: string }
-          - { name: seoDescription, label: Google description, widget: text }
-          - { name: heading, label: Heading, widget: string }
-          - { name: intro, label: Intro, widget: text }
+            field:
+              name: item
+              label: Item
+              widget: string
+          - name: demandHeading
+            label: Right card heading
+            widget: string
+          - name: demand
+            label: Right card points
+            widget: list
+            field:
+              name: item
+              label: Item
+              widget: string
+          - name: note
+            label: Small print
+            widget: text
+        - name: left
+          label: What you are left with
+          widget: object
+          collapsed: true
+          fields:
+          - name: heading
+            label: Heading
+            widget: string
+          - name: items
+            label: Tick list
+            widget: list
+            field:
+              name: item
+              label: Item
+              widget: string
+        - name: start
+          label: How to start
+          widget: object
+          collapsed: true
+          fields:
+          - name: heading
+            label: Heading
+            widget: string
           - name: steps
             label: Steps
             widget: list
             summary: '{{fields.name}}'
             fields:
-              - { name: name, label: Step name, widget: string }
-              - { name: description, label: Description, widget: text }
-          - { name: principlesHeading, label: Principles heading, widget: string }
-          - name: principles
-            label: Principles
+            - name: name
+              label: Name
+              widget: string
+            - name: description
+              label: Description
+              widget: text
+              required: false
+        - name: cta
+          label: Closing call to action
+          widget: object
+          collapsed: true
+          fields:
+          - name: heading
+            label: Heading
+            widget: string
+          - name: text
+            label: Text
+            widget: text
+      - name: areas
+        label: The three areas
+        file: src/data/areas.json
+        format: json
+        fields:
+        - name: heading
+          label: Heading
+          widget: string
+        - name: headingAccent
+          label: Highlighted words in the heading
+          widget: string
+          required: false
+          hint: Copy one short phrase exactly as it appears in the heading.
+        - name: intro
+          label: Intro
+          widget: text
+        - name: areas
+          label: Areas
+          widget: list
+          summary: '{{fields.name}}'
+          min: 3
+          max: 3
+          allow_add: false
+          fields:
+          - name: name
+            label: Name
+            widget: string
+          - name: trademark
+            label: Show ™ after the name
+            widget: boolean
+            default: false
+          - name: slug
+            label: Web address (do not change)
+            widget: string
+          - name: short
+            label: Short line (tabs)
+            widget: string
+          - name: line
+            label: One-line description
+            widget: text
+          - name: ticks
+            label: Tick list
             widget: list
-            summary: '{{fields.name}}'
-            fields:
-              - { name: name, label: Name, widget: string }
-              - { name: description, label: Description, widget: text }
-          - name: faqs
-            label: FAQs
+            field:
+              name: item
+              label: Item
+              widget: string
+          - name: goodFor
+            label: Good for
+            widget: text
+      - name: what-we-do
+        label: What we do page
+        file: src/data/what-we-do.json
+        format: json
+        fields:
+        - name: seoTitle
+          label: Google title
+          widget: string
+          hint: About 50–60 characters
+        - name: seoDescription
+          label: Google description
+          widget: text
+          hint: Under 155 characters, no prices
+        - name: eyebrow
+          label: Small text above heading
+          widget: string
+        - name: unsureHeading
+          label: '"Not sure" heading'
+          widget: string
+        - name: unsureText
+          label: '"Not sure" text'
+          widget: text
+      - name: enovate-many-minds
+        label: Enovate Many Minds page
+        file: src/data/enovate-many-minds.json
+        format: json
+        fields:
+        - name: seoTitle
+          label: Google title
+          widget: string
+          hint: About 50–60 characters
+        - name: seoDescription
+          label: Google description
+          widget: text
+          hint: Under 155 characters, no prices
+        - name: eyebrow
+          label: Small text above heading
+          widget: string
+        - name: heading
+          label: Heading
+          widget: string
+        - name: headingAccent
+          label: Highlighted words in the heading
+          widget: string
+          required: false
+          hint: Copy one short phrase exactly as it appears in the heading.
+        - name: lead
+          label: Lead
+          widget: text
+          hint: Put **two stars** around words to make them bold.
+        - name: text
+          label: Text
+          widget: text
+        - name: sessionsHeading
+          label: Cards heading
+          widget: string
+        - name: sessions
+          label: Cards
+          widget: list
+          summary: '{{fields.name}}'
+          fields:
+          - name: name
+            label: Name
+            widget: string
+          - name: description
+            label: Description
+            widget: text
+        - name: sessionsLine
+          label: Line under the cards
+          widget: text
+        - name: leaveHeading
+          label: '"What people leave with" heading'
+          widget: string
+        - name: leave
+          label: What people leave with
+          widget: list
+          field:
+            name: item
+            label: Item
+            widget: string
+        - name: careHeading
+          label: Dark panel heading
+          widget: string
+        - name: careText
+          label: Dark panel text
+          widget: text
+      - name: projects-and-implementation
+        label: Projects and Implementation page
+        file: src/data/projects-and-implementation.json
+        format: json
+        fields:
+        - name: seoTitle
+          label: Google title
+          widget: string
+          hint: About 50–60 characters
+        - name: seoDescription
+          label: Google description
+          widget: text
+          hint: Under 155 characters, no prices
+        - name: eyebrow
+          label: Small text above heading
+          widget: string
+        - name: heading
+          label: Heading
+          widget: string
+        - name: headingAccent
+          label: Highlighted words in the heading
+          widget: string
+          required: false
+          hint: Copy one short phrase exactly as it appears in the heading.
+        - name: lead
+          label: Lead
+          widget: text
+        - name: partsHeading
+          label: Cards heading
+          widget: string
+        - name: parts
+          label: Cards
+          widget: list
+          summary: '{{fields.name}}'
+          fields:
+          - name: name
+            label: Name
+            widget: string
+          - name: description
+            label: Description
+            widget: text
+        - name: line
+          label: Line underneath
+          widget: text
+      - name: business-services
+        label: Business Services page
+        file: src/data/business-services.json
+        format: json
+        fields:
+        - name: seoTitle
+          label: Google title
+          widget: string
+          hint: About 50–60 characters
+        - name: seoDescription
+          label: Google description
+          widget: text
+          hint: Under 155 characters, no prices
+        - name: eyebrow
+          label: Small text above heading
+          widget: string
+        - name: heading
+          label: Heading
+          widget: string
+        - name: headingAccent
+          label: Highlighted words in the heading
+          widget: string
+          required: false
+          hint: Copy one short phrase exactly as it appears in the heading.
+        - name: lead
+          label: Lead
+          widget: text
+        - name: deskHeading
+          label: Support Desk heading
+          widget: string
+        - name: deskText
+          label: Support Desk text
+          widget: text
+        - name: deskListHeading
+          label: Support Desk list heading
+          widget: string
+        - name: deskList
+          label: Support Desk list
+          widget: list
+          field:
+            name: item
+            label: Item
+            widget: string
+        - name: growthHeading
+          label: Growth Partner heading
+          widget: string
+        - name: growthText
+          label: Growth Partner text
+          widget: text
+        - name: growthListHeading
+          label: Growth Partner list heading
+          widget: string
+        - name: growthList
+          label: Growth Partner list
+          widget: list
+          field:
+            name: item
+            label: Item
+            widget: string
+      - name: sectors
+        label: Sectors
+        file: src/data/sectors.json
+        format: json
+        fields:
+        - name: seoTitle
+          label: Google title
+          widget: string
+          hint: About 50–60 characters
+        - name: seoDescription
+          label: Google description
+          widget: text
+          hint: Under 155 characters, no prices
+        - name: heading
+          label: Heading
+          widget: string
+        - name: headingAccent
+          label: Highlighted words in the heading
+          widget: string
+          required: false
+          hint: Copy one short phrase exactly as it appears in the heading.
+        - name: intro
+          label: Intro
+          widget: text
+        - name: sectors
+          label: Sector pages
+          widget: list
+          summary: '{{fields.name}}'
+          hint: Changing the "web address" changes the page URL, so avoid this once the site is live.
+          fields:
+          - name: slug
+            label: Web address (no spaces)
+            widget: string
+          - name: name
+            label: Sector name
+            widget: string
+          - name: headingAccent
+            label: Highlighted words in the heading
+            widget: string
+            required: false
+            hint: Copy one short phrase exactly as it appears in the heading.
+          - name: seoTitle
+            label: Google title
+            widget: string
+            hint: About 50–60 characters
+          - name: seoDescription
+            label: Google description
+            widget: text
+            hint: Under 155 characters, no prices
+          - name: summary
+            label: One-line summary
+            widget: string
+          - name: intro
+            label: Intro
+            widget: text
+          - name: needs
+            label: Where we can help
             widget: list
-            summary: '{{fields.question}}'
-            fields:
-              - { name: question, label: Question, widget: string }
-              - { name: answer, label: Answer, widget: text }
-
+            field:
+              name: item
+              label: Item
+              widget: string
+          - name: entryProject
+            label: Suggested first project
+            widget: string
+          - name: areas
+            label: Areas to show, in order
+            widget: select
+            multiple: true
+            options:
+            - label: Enovate Many Minds
+              value: enovate-many-minds
+            - label: Projects and Implementation
+              value: projects-and-implementation
+            - label: Business Services
+              value: business-services
+      - name: how-we-work
+        label: How we work & FAQs
+        file: src/data/how-we-work.json
+        format: json
+        fields:
+        - name: seoTitle
+          label: Google title
+          widget: string
+          hint: About 50–60 characters
+        - name: seoDescription
+          label: Google description
+          widget: text
+          hint: Under 155 characters, no prices
+        - name: eyebrow
+          label: Small text above heading
+          widget: string
+        - name: heading
+          label: Heading
+          widget: string
+        - name: headingAccent
+          label: Highlighted words in the heading
+          widget: string
+          required: false
+          hint: Copy one short phrase exactly as it appears in the heading.
+        - name: stepsHeading
+          label: Steps heading
+          widget: string
+        - name: steps
+          label: Steps
+          widget: list
+          summary: '{{fields.name}}'
+          min: 5
+          max: 5
+          fields:
+          - name: name
+            label: Name
+            widget: string
+          - name: description
+            label: Description
+            widget: text
+        - name: faqs
+          label: FAQs
+          widget: list
+          summary: '{{fields.question}}'
+          fields:
+          - name: question
+            label: Question
+            widget: string
+          - name: answer
+            label: Answer
+            widget: text
       - name: about
         label: About page
         file: src/data/about.json
         format: json
         fields:
-          - { name: seoTitle, label: Google title, widget: string }
-          - { name: seoDescription, label: Google description, widget: text }
-          - { name: heading, label: Heading, widget: string }
-          - { name: intro, label: Intro, widget: text }
-          - { name: photo, label: Photo of Emily, widget: image, required: false, hint: A portrait photo works best. It only appears once added. }
-          - { name: photoAlt, label: Photo description (for accessibility and Google), widget: string }
-          - { name: founderStory, label: Emily's story, widget: text, required: false, hint: Leave a blank line between paragraphs. Only appears once added. }
-          - { name: whyHeading, label: '"Why Enovate exists" heading', widget: string }
-          - { name: whyText, label: Why Enovate exists, widget: text }
-          - { name: positioning, label: Positioning statement, widget: text }
-          - { name: valuesHeading, label: Values heading, widget: string }
-          - name: values
-            label: Values
-            widget: list
-            summary: '{{fields.name}}'
-            fields:
-              - { name: name, label: Name, widget: string }
-              - { name: description, label: Description, widget: text }
-
+        - name: seoTitle
+          label: Google title
+          widget: string
+          hint: About 50–60 characters
+        - name: seoDescription
+          label: Google description
+          widget: text
+          hint: Under 155 characters, no prices
+        - name: eyebrow
+          label: Small text above heading
+          widget: string
+        - name: heading
+          label: Heading
+          widget: string
+        - name: headingAccent
+          label: Highlighted words in the heading
+          widget: string
+          required: false
+          hint: Copy one short phrase exactly as it appears in the heading.
+        - name: intro
+          label: Intro
+          widget: text
+        - name: valuesHeading
+          label: Values heading
+          widget: string
+        - name: values
+          label: Values
+          widget: list
+          summary: '{{fields.name}}'
+          fields:
+          - name: name
+            label: Name
+            widget: string
+          - name: description
+            label: Description
+            widget: text
+        - name: storyLink
+          label: Link to Our story
+          widget: string
+      - name: our-story
+        label: Our story page
+        file: src/data/our-story.json
+        format: json
+        fields:
+        - name: seoTitle
+          label: Google title
+          widget: string
+          hint: About 50–60 characters
+        - name: seoDescription
+          label: Google description
+          widget: text
+          hint: Under 155 characters, no prices
+        - name: eyebrow
+          label: Small text above heading
+          widget: string
+        - name: heading
+          label: Heading
+          widget: string
+        - name: headingAccent
+          label: Highlighted words in the heading
+          widget: string
+          required: false
+          hint: Copy one short phrase exactly as it appears in the heading.
+        - name: text
+          label: Text
+          widget: text
+        - name: letter
+          label: Founder letter
+          widget: text
+          hint: Leave a blank line between paragraphs. Put **two stars** around words to make them bold.
+        - name: signName
+          label: Signed by
+          widget: string
+        - name: signRole
+          label: Role
+          widget: string
+        - name: closeHeading
+          label: Closing heading
+          widget: string
+        - name: closeText
+          label: Closing text
+          widget: text
       - name: contact
         label: Contact page
         file: src/data/contact.json
         format: json
         fields:
-          - { name: seoTitle, label: Google title, widget: string }
-          - { name: seoDescription, label: Google description, widget: text }
-          - { name: heading, label: Heading, widget: string }
-          - { name: intro, label: Intro, widget: text }
-          - { name: formHeading, label: Form heading, widget: string }
-          - { name: thankYouHeading, label: Thank-you page heading, widget: string }
-          - { name: thankYouText, label: Thank-you page text, widget: text }
+        - name: seoTitle
+          label: Google title
+          widget: string
+          hint: About 50–60 characters
+        - name: seoDescription
+          label: Google description
+          widget: text
+          hint: Under 155 characters, no prices
+        - name: eyebrow
+          label: Small text above heading
+          widget: string
+        - name: heading
+          label: Heading
+          widget: string
+        - name: headingAccent
+          label: Highlighted words in the heading
+          widget: string
+          required: false
+          hint: Copy one short phrase exactly as it appears in the heading.
+        - name: intro
+          label: Intro
+          widget: text
+        - name: formHeading
+          label: Form heading
+          widget: string
+        - name: thankYouHeading
+          label: Thank-you page heading
+          widget: string
+        - name: thankYouText
+          label: Thank-you page text
+          widget: text

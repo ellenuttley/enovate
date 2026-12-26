@@ -38,9 +38,9 @@ Spam protection is already built in (a hidden "honeypot" field). If spam becomes
 
 ### How Emily edits the site
 
-- **Business details & booking link:** contact email, phone, and the booking link (for example Calendly). Once a booking link is added, every "Book a discovery call" button opens it. Until then the buttons go to the contact form.
-- **Testimonials & case studies:** add a testimonial and it appears automatically on the home, service and about pages. Case studies appear on the sector page she picks.
-- **Pages:** every page's wording, the support plan prices, the FAQs, and her photo and story on the About page.
+- **Business details & booking link:** contact email, phone, and the booking link (for example Calendly). Once a booking link is added, every "Book a free call" button opens it. Until then the buttons go to the contact form.
+- **Testimonials & case studies:** add a testimonial and it appears automatically on the home, sector and about pages. Case studies appear on the sector page she picks.
+- **Pages:** every page's wording, the FAQs and the founder letter on Our story. Sections that appear on several pages are under **Sections used on several pages**.
 - Click **Publish** to save. The live site updates within a couple of minutes.
 
 ## Part 4: Connect Emily's domain (once she has bought it)
