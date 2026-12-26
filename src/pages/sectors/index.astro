@@ -1,36 +1,17 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import SectorCards from '../../components/SectorCards.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import sectors from '../../data/sectors.json';
 ---
 
-<BaseLayout
-  title="Sectors We Support | Enovate Advisory Solutions, South Yorkshire"
-  description="Operational support for care and social enterprise, regulated professional services, field services and trades, and live experiences and events."
->
-  <PageHero eyebrow="Sectors" title={sectors.heading} lead={sectors.intro} crumbs={[{ label: 'Sectors' }]} />
-
-  <section class="section">
-    <div class="container">
-      <div class="grid grid--2">
-        {
-          sectors.sectors.map((s) => (
-            <a class="card card--link" href={`/sectors/${s.slug}/`}>
-              <h2 class="h3">{s.name}</h2>
-              <p>{s.summary}</p>
-              <p><strong>A good place to start:</strong> {s.entryProject}</p>
-              <span class="card__more">Learn more →</span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
+<BaseLayout title={sectors.seoTitle} description={sectors.seoDescription}>
+  <PageHero eyebrow="Sectors" title={sectors.heading} accent={sectors.headingAccent} lead={sectors.intro} crumbs={[{ label: 'Sectors' }]} />
+  <section class="section list"><div class="container"><SectorCards level="h2" /></div></section>
   <CtaBand />
 </BaseLayout>
 
 <style>
-  .h3 { font-size: 1.35rem; }
+  .list { padding-top: 0; }
 </style>

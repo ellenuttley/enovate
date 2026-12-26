@@ -1,16 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import contact from '../data/contact.json';
 ---
 
-<BaseLayout title="Thank you | Enovate Advisory Solutions" description={contact.thankYouText} noindex>
-  <section class="section">
-    <div class="container narrow" style="text-align:center">
-      <h1>{contact.thankYouHeading}</h1>
-      <p class="lead">{contact.thankYouText}</p>
-      <div class="btn-row" style="justify-content:center;margin-top:24px">
-        <a class="btn btn--outline" href="/">Back to the home page</a>
-      </div>
-    </div>
-  </section>
+<BaseLayout title="Thank you | Enovate" description={contact.thankYouText} noindex>
+  <PageHero title={contact.thankYouHeading} lead={contact.thankYouText} showButton={false}>
+    <div slot="after" class="btn-row"><a class="btn btn--secondary" href="/">Back to the home page</a></div>
+  </PageHero>
 </BaseLayout>

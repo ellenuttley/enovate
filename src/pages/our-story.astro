@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SupportGap from '../components/SupportGap.astro';
+import HireOrSkill from '../components/HireOrSkill.astro';
+import Moments from '../components/Moments.astro';
+import Steps from '../components/Steps.astro';
+import Hands from '../components/Hands.astro';
+import LeftWith from '../components/LeftWith.astro';
+import BookButton from '../components/BookButton.astro';
+import story from '../data/our-story.json';
+import { paragraphs, rich } from '../lib';
+---
+
+<BaseLayout title={story.seoTitle} description={story.seoDescription}>
+  <PageHero tone="teal" eyebrow={story.eyebrow} title={story.heading} accent={story.headingAccent} lead={story.text} crumbs={[{ label: 'About', href: '/about/' }, { label: 'Our story' }]} showButton={false} />
+
+  <section class="section">
+    <div class="container">
+      <div class="letter measure">
+        {paragraphs(story.letter).map((p) => <p set:html={rich(p)} />)}
+        <p class="sign"><strong>{story.signName}</strong><br />{story.signRole}</p>
+      </div>
+    </div>
+  </section>
+
+  <SupportGap />
+  <HireOrSkill tone="sage" />
+  <Moments />
+  <Steps />
+  <Hands />
+  <LeftWith tone="white" />
+
+  {/* Runs straight into the footer, so the two read as one Midnight Teal band */}
+  <section class="section section--midnight on-dark close">
+    <div class="container">
+      <h2>{story.closeHeading}</h2>
+      <p class="lead">{story.closeText}</p>
+      <div class="btn-row"><BookButton variant="violet" /></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .letter { margin-inline: auto; font-size: 1.125rem; line-height: 1.7; }
+  .letter p { margin-bottom: 1.3em; }
+  .letter :global(strong) { color: var(--enovate-teal); }
+  .letter .sign { margin: 36px 0 0; line-height: 1.5; }
+  .sign strong { font-size: 1.25rem; }
+  .close { padding-bottom: 24px; }
+  .close h2 { font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); line-height: 1.07; margin-bottom: 14px; }
+</style>

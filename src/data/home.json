@@ -1,40 +1,11 @@
 {
-  "seoTitle": "Business Operations Consultant in South Yorkshire | Enovate Advisory",
-  "seoDescription": "Practical operational improvement and business support for growing SMEs, charities and regulated practices in Barnsley, Sheffield and across South Yorkshire.",
-  "heroEyebrow": "Business transformation & operational solutions",
-  "heroHeadline": "Better operations. Practical change. Improvements that last.",
-  "heroSubheadline": "Practical support for growing businesses — short-term transformation and BAU transition.",
-  "leadParagraph": "Starting and running a business is hard work. Between managing customers, sorting out receipts, and keeping everyday tasks moving, it is easy to spend your entire day firefighting instead of growing. At Enovate Advisory Solutions, we act as an extra pair of dependable hands. We keep things simple, avoid confusing jargon, and help you set up practical systems that allow you to focus on your expertise freely.",
-  "problemsHeading": "Sound familiar?",
-  "problemsIntro": "Growing businesses often reach a point where informal ways of working stop being enough. You may know something needs to change but lack the time, capacity or specialist support to make it happen. That is the gap Enovate is designed to bridge.",
-  "problems": [
-    {
-      "challenge": "Processes have grown organically and are inconsistent.",
-      "response": "We review the current way of working, map friction and redesign practical workflows.",
-      "outcome": "Clearer, repeatable processes that save time and cut errors."
-    },
-    {
-      "challenge": "The business relies too heavily on individual knowledge.",
-      "response": "We create usable procedures, checklists, ownership and handover materials.",
-      "outcome": "Less reliance on informal knowledge and zero onboarding friction."
-    },
-    {
-      "challenge": "A new system or change has been introduced but is not embedded.",
-      "response": "We support implementation, test live routines, coach staff and resolve practical edge cases.",
-      "outcome": "Confident adoption and stable Business As Usual (BAU)."
-    },
-    {
-      "challenge": "Managers are overloaded with coordination and follow-up.",
-      "response": "We establish proportionate routines, trackers, communication and escalation paths through Enovate Business Services.",
-      "outcome": "Better visibility and fewer avoidable omissions."
-    },
-    {
-      "challenge": "The business needs improvement but cannot justify a permanent senior hire.",
-      "response": "We provide time-limited specialist project support with defined outputs and clear exit criteria.",
-      "outcome": "Access to high-level capability exactly when it is needed."
-    }
-  ],
-  "waysHeading": "Two ways we can help",
-  "easyHeading": "The EAS+Y promise",
-  "easyText": "Us plus You = Easy. Practical support for growing businesses that keeps things simple, avoids confusing jargon, and builds practical systems that make running a business feel manageable again."
+  "seoTitle": "Implementation and transformation specialist, South Yorkshire | Enovate",
+  "seoDescription": "We don’t just advise. We implement. Corporate-grade change for growing businesses, built with your team and handed over so it lasts.",
+  "eyebrow": "Implementation and transformation specialist",
+  "heading": "We don’t just advise. We implement.",
+  "headingAccent": "We implement.",
+  "text": "Corporate-grade change for growing businesses: designed, built and embedded with your team, then handed over so it lasts.",
+  "peopleHeading": "You didn’t choose your profession to become a change expert too.",
+  "peopleText": "People start businesses to do what they love: caring, cooking, building, fixing. Then the business grows, and somewhere along the way you’re also expected to run systems, processes, compliance and change, on top of the day job, without the support a big organisation takes for granted.",
+  "peopleLine": "We carry the change for you, so your people get their full capacity back for what they do best."
 }

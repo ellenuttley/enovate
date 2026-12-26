@@ -1,14 +1,17 @@
 {
+  "seoTitle": "Sectors we work with | Enovate",
+  "seoDescription": "Implementation and transformation specialist for care, charities, regulated practices, trades, field services and events in South Yorkshire.",
   "heading": "Sectors we work with",
-  "intro": "We work with growing SMEs, owner-led businesses, regulated practices, field services and social enterprises that have operational complexity but not all the specialist capacity they need in-house.",
+  "headingAccent": "Sectors",
+  "intro": "We work with owner-led small and medium businesses that are growing, changing or stretched, particularly care and other hands-on, people-centred services.",
   "sectors": [
     {
       "slug": "care-community-social-enterprise",
       "name": "Care, community & social enterprise",
-      "seoTitle": "Operations Support for Charities, Care & Social Enterprises | Enovate",
-      "seoDescription": "Practical operational support for care providers, charities and social enterprises: onboarding, rotas, service documentation, governance records and audit readiness.",
+      "seoTitle": "Change support for care, charities and social enterprise | Enovate",
+      "seoDescription": "Implementation and transformation specialist for care providers, charities and social enterprises. Onboarding, rotas, records and audit readiness.",
       "summary": "Onboarding, rotas, documentation and audit readiness.",
-      "intro": "Care providers, community organisations and social enterprises carry real operational complexity, often without the in-house capacity to keep improving how things run. We help bring structure without unnecessary bureaucracy.",
+      "intro": "You came into this work to look after people. The rotas, records and governance came with it. We help you build steady ways of working around your team, then hand them over so they last.",
       "needs": [
         "Staff and volunteer onboarding coordination",
         "Rotas",
@@ -17,15 +20,21 @@
         "Process consistency",
         "Audit readiness"
       ],
-      "entryProject": "Operational documentation and onboarding review."
+      "entryProject": "A review of your documentation and onboarding",
+      "headingAccent": "Care",
+      "areas": [
+        "enovate-many-minds",
+        "projects-and-implementation",
+        "business-services"
+      ]
     },
     {
       "slug": "regulated-professional-services",
       "name": "Regulated professional services",
-      "seoTitle": "Client Onboarding & Workflow Support for Regulated Practices | Enovate",
-      "seoDescription": "Client onboarding, case and matter workflow coordination, KYC tracking and document control for regulated professional services firms.",
+      "seoTitle": "Change support for regulated professional services | Enovate",
+      "seoDescription": "Clear client onboarding, case workflows, KYC tracking and document control, built with your team by an implementation and transformation specialist.",
       "summary": "Client onboarding, workflows, KYC tracking and document control.",
-      "intro": "Regulated practices need client journeys that are consistent, well documented and easy to evidence. We help streamline the administration around your professional work so your team can focus on clients.",
+      "intro": "Your clients need every step to be consistent, recorded and easy to evidence. We build the workflow around your professional work with your team, so your people can give their full capacity to clients.",
       "needs": [
         "Client onboarding administration",
         "Matter or case workflow coordination",
@@ -33,15 +42,21 @@
         "Document control",
         "Appointment processes"
       ],
-      "entryProject": "Client journey and workflow improvement sprint."
+      "entryProject": "Your client journey and workflow, improved and written down",
+      "headingAccent": "Regulated",
+      "areas": [
+        "projects-and-implementation",
+        "business-services",
+        "enovate-many-minds"
+      ]
     },
     {
       "slug": "field-services-trades",
       "name": "Field services, utilities & trades",
-      "seoTitle": "Scheduling & Job Process Support for Trades and Field Services | Enovate",
-      "seoDescription": "Practical process improvement for field services, utilities and trades businesses: scheduling, dispatch, customer confirmations and office-to-field hand-offs.",
+      "seoTitle": "Change support for trades and field services | Enovate",
+      "seoDescription": "Scheduling, dispatch, job records and office-to-field hand-offs, designed and built with your team by an implementation and transformation specialist.",
       "summary": "Scheduling, dispatch and office-to-field hand-offs.",
-      "intro": "When jobs move between the office and the field, small gaps in scheduling, confirmations and records quickly add up. We help you tighten the whole job lifecycle so fewer things slip through.",
+      "intro": "A job passes through a lot of hands between the first phone call and the finished work. We help you strengthen each hand-off between the office and the field, so everyone has what they need when they get there.",
       "needs": [
         "Scheduling and dispatch",
         "Customer confirmations",
@@ -49,15 +64,21 @@
         "Job completion records",
         "Hand-offs between office and field teams"
       ],
-      "entryProject": "Job lifecycle and scheduling process review."
+      "entryProject": "A review of how a job runs, from booking to sign-off",
+      "headingAccent": "Field services",
+      "areas": [
+        "projects-and-implementation",
+        "business-services",
+        "enovate-many-minds"
+      ]
     },
     {
       "slug": "events-live-experiences",
       "name": "Live experiences, workshops & events",
-      "seoTitle": "Event Coordination & Operations Support in South Yorkshire | Enovate",
-      "seoDescription": "Event operations playbooks and hands-on event coordination: venues, suppliers, attendee communications, briefing materials and day-of logistics.",
+      "seoTitle": "Support for live experiences, workshops and events | Enovate",
+      "seoDescription": "Events support in South Yorkshire and further afield: venues, suppliers, attendee communications, briefings and logistics on the day.",
       "summary": "Venues, suppliers, attendee comms and day-of logistics.",
-      "intro": "Successful events depend on a lot of moving parts coming together on the day. We can build a repeatable event operations playbook, or coordinate a specific event for you.",
+      "intro": "A good event depends on a lot of moving parts coming together on the day. We can build a playbook your team uses every time, or give you extra hands for one event.",
       "needs": [
         "Venue and supplier coordination",
         "Attendee communications",
@@ -66,7 +87,13 @@
         "Tech checks",
         "Post-event action notes"
       ],
-      "entryProject": "Event operations playbook or event coordination project."
+      "entryProject": "An events playbook, or support with one event",
+      "headingAccent": "Live experiences",
+      "areas": [
+        "business-services",
+        "projects-and-implementation",
+        "enovate-many-minds"
+      ]
     }
   ]
 }

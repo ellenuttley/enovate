@@ -1,0 +1,73 @@
+---
+import PolicyLayout from '../layouts/PolicyLayout.astro';
+import Todo from '../components/Todo.astro';
+import site from '../data/site.json';
+
+const purposes = [
+  ['Reply to enquiries and arrange calls', 'Legitimate interests (responding to people who contact us)'],
+  ['Prepare proposals and deliver work', 'Contract, or steps before entering a contract'],
+  ['Invoicing, accounts and tax records', 'Legal obligation'],
+  ['Mentoring support involving health or neurodivergence', 'Explicit consent'],
+  ['Occasional updates about our services to business contacts', 'Legitimate interests, with an unsubscribe link in every email. Where the law requires consent, we ask for it first'],
+  ['Keeping the website secure and working', 'Legitimate interests'],
+];
+const retention = [
+  ["Enquiries that don’t lead to work", '12 months from our last contact'],
+  ['Client records, contracts and invoices', '6 years after the end of the financial year the work ended in'],
+  ['Mentoring notes, including health information', 'Until the mentoring ends, then deleted within 3 months, unless you ask us to delete them sooner'],
+  ['Marketing contacts', 'Until you unsubscribe or ask us to stop'],
+];
+---
+
+<PolicyLayout heading="Privacy policy" description="How Enovate collects, uses and protects your personal information, and your rights.">
+  <p class="lead">This policy explains what personal information Enovate collects, why, how long we keep it, who we share it with and your rights. We keep it short and plain. If anything is unclear, contact us using the details below.</p>
+
+  <h2>Who we are</h2>
+  <p>{site.legalName} is the controller of your personal information. Company number {site.companyNumber}, registered in England and Wales. Registered office: <Todo value={site.registeredOffice} label="registered office address" />. ICO registration number: <Todo value={site.icoNumber} label="ICO registration number" />. Contact: <Todo value={site.privacyEmail} label="privacy email" />. Enovate Business Services and Enovate Many Minds™ are services of {site.legalName}.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>When you contact us or book a call:</strong> your name, email address, phone number (if you give it), business name, and what you tell us in your message.</li>
+    <li><strong>When you work with us:</strong> contact details of the people we work with, contract and invoice details, and information needed to deliver the work.</li>
+    <li><strong>Enovate Many Minds™ mentoring:</strong> if you take part in mentoring or a manager confidence session, you may choose to tell us about neurodivergence, health or support needs. This is special category information. We only collect it with your explicit consent, only use it to support you, and do not share it with your employer without your agreement.</li>
+    <li><strong>When you visit the website:</strong> basic technical information such as your browser type and pages visited, as set out in our <a href="/cookie-policy/">cookie policy</a>.</li>
+  </ul>
+  <p>We do not buy personal information, and we do not sell it.</p>
+
+  <h2>Why we use it and our lawful basis</h2>
+  <div class="table" tabindex="0" role="region" aria-label="Why we use it and our lawful basis">
+    <table>
+      <thead><tr><th scope="col">What we do</th><th scope="col">Lawful basis</th></tr></thead>
+      <tbody>{purposes.map(([what, basis]) => <tr><td>{what}</td><td>{basis}</td></tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2>Who we share it with</h2>
+  <p>We use trusted suppliers to run the business. They only use your information to provide their service to us:</p>
+  <ul>
+    <li>Netlify (website hosting and contact forms)</li>
+    <li>HubSpot (contact and client records)</li>
+    <li>Xero (accounts and invoicing)</li>
+    <li>Our accountant (bookkeeping and tax filings)</li>
+    <li><Todo value={site.emailProvider} label="email provider" /> (email)</li>
+    {site.bookingTool && <li>{site.bookingTool} (call bookings)</li>}
+  </ul>
+  <p>Some of these suppliers may store information outside the UK. Where they do, they use legal safeguards approved under UK law, such as the UK International Data Transfer Agreement or the UK Extension to the EU–US Data Privacy Framework. We will share information if the law requires it. We never share it for anyone else’s marketing.</p>
+
+  <h2>How long we keep it</h2>
+  <div class="table" tabindex="0" role="region" aria-label="How long we keep it">
+    <table>
+      <thead><tr><th scope="col">Information</th><th scope="col">How long</th></tr></thead>
+      <tbody>{retention.map(([what, time]) => <tr><td>{what}</td><td>{time}</td></tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2>Your rights</h2>
+  <p>You have the right to: ask for a copy of your information; ask us to correct it; ask us to delete it; ask us to limit or stop using it; object to how we use it; withdraw consent at any time (where we rely on consent); and ask for your information in a format you can take elsewhere. We will reply within one month. There is no charge. To use any of these rights, email <Todo value={site.privacyEmail} label="privacy email" />.</p>
+
+  <h2>Complaints</h2>
+  <p>If you’re unhappy with how we’ve handled your information, tell us first at <Todo value={site.privacyEmail} label="privacy email" />. We will acknowledge your complaint within 30 days and tell you the outcome without undue delay. You can also complain to the Information Commissioner’s Office (ICO): <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>, 0303 123 1113.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>We will update this page if anything changes. The date at the top shows when it was last updated.</p>
+</PolicyLayout>

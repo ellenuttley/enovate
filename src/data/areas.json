@@ -1,0 +1,48 @@
+{
+  "heading": "Three areas. One conversation to start.",
+  "headingAccent": "One conversation",
+  "intro": "Everything we do sits in one of three areas. Tell us what you need and we’ll shape the right piece of work around it.",
+  "areas": [
+    {
+      "name": "Enovate Many Minds",
+      "trademark": true,
+      "slug": "enovate-many-minds",
+      "short": "Neuroinclusion that works in real workplaces",
+      "line": "Neuroinclusion that works in real workplaces, not just on paper.",
+      "ticks": [
+        "Talks and awareness sessions for teams",
+        "Mentoring for neurodivergent staff",
+        "Manager confidence sessions",
+        "Practical changes to how work is set up"
+      ],
+      "goodFor": "Teams who want to get the best from every kind of mind."
+    },
+    {
+      "name": "Projects and Implementation",
+      "trademark": false,
+      "slug": "projects-and-implementation",
+      "short": "Change designed, built and handed over",
+      "line": "Change designed, built and embedded with your team, then handed over so it lasts.",
+      "ticks": [
+        "A review of how the work really runs, and what to fix first",
+        "Process and systems redesign",
+        "Full implementation, go-live and hypercare",
+        "Coaching for leaders while change settles"
+      ],
+      "goodFor": "Businesses that know something needs to change and want it done properly."
+    },
+    {
+      "name": "Business Services",
+      "trademark": false,
+      "slug": "business-services",
+      "short": "Support to keep running and growing",
+      "line": "Practical support to keep the business running and growing.",
+      "ticks": [
+        "Support Desk: admin, cover and events for an agreed number of weeks",
+        "Growth Partner: business development, paid on commission from the work we help you win",
+        "Fixed-term, with a start date, end date and handover"
+      ],
+      "goodFor": "Busy periods, gaps in the team, and finding new work."
+    }
+  ]
+}

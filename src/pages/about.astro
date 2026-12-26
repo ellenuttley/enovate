@@ -1,71 +1,38 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import CtaBand from '../components/CtaBand.astro';
+import SupportGap from '../components/SupportGap.astro';
+import Hands from '../components/Hands.astro';
 import Testimonials from '../components/Testimonials.astro';
+import CtaBand from '../components/CtaBand.astro';
 import about from '../data/about.json';
-import site from '../data/site.json';
-
-// The founder story and photo only appear once Emily adds them in the admin panel.
-const storyParagraphs = about.founderStory ? about.founderStory.split(/\n\s*\n/) : [];
 ---
 
 <BaseLayout title={about.seoTitle} description={about.seoDescription}>
-  <PageHero eyebrow="About" title={about.heading} lead={about.intro} crumbs={[{ label: 'About' }]} />
+  <PageHero eyebrow={about.eyebrow} title={about.heading} accent={about.headingAccent} lead={about.intro} crumbs={[{ label: 'About' }]}>
+    <a slot="buttons" class="btn btn--secondary" href="/our-story/">{about.storyLink}</a>
+  </PageHero>
+  <SupportGap />
+  <Hands />
 
   <section class="section">
-    <div class={`container about-grid${about.photo ? '' : ' about-grid--single'}`}>
-      {
-        about.photo && (
-          <img class="photo" src={about.photo} alt={about.photoAlt} width="600" height="720" loading="lazy" />
-        )
-      }
-      <div>
-        <h2>{about.whyHeading}</h2>
-        <p>{about.whyText}</p>
-        {storyParagraphs.length > 0 && (
-          <>
-            <h2>Meet {site.founder}</h2>
-            {storyParagraphs.map((p) => <p>{p}</p>)}
-          </>
-        )}
-        <blockquote class="positioning">{about.positioning}</blockquote>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tint">
-    <div class="container">
-      <div class="section-head"><h2>{about.valuesHeading}</h2></div>
-      <div class="grid grid--4">
-        {
-          about.values.map((v) => (
-            <article class="card">
-              <h3>{v.name}</h3>
-              <p>{v.description}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container narrow">
-      <h2>Where we work</h2>
-      <p class="lead">{site.locationDetail}</p>
+    <div class="container split">
+      <h2>{about.valuesHeading}</h2>
+      <dl>
+        {about.values.map((v) => <div><dt>{v.name}</dt><dd>{v.description}</dd></div>)}
+      </dl>
     </div>
   </section>
 
   <Testimonials />
-
   <CtaBand />
 </BaseLayout>
 
 <style>
-  .about-grid { display: grid; gap: 40px; align-items: start; }
-  @media (min-width: 900px) { .about-grid { grid-template-columns: 0.8fr 1.2fr; gap: 64px; } }
-  .about-grid--single { max-width: 820px; grid-template-columns: 1fr !important; }
-  .photo { border-radius: 20px; box-shadow: var(--shadow); width: 100%; object-fit: cover; aspect-ratio: 5 / 6; }
-  .positioning { margin: 28px 0 0; padding: 20px 24px; border-left: 4px solid var(--green-600); background: var(--purple-50); border-radius: 0 var(--radius) var(--radius) 0; font-size: 1.15rem; font-weight: 600; color: var(--purple-700); }
+  dl { margin: 0; }
+  dl div { display: grid; gap: 2px 24px; padding: 18px 0; border-top: 1px solid var(--enovate-border); }
+  dl div:first-child { border-top: 0; padding-top: 0; }
+  dt { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; color: var(--enovate-teal); }
+  dd { margin: 0; }
+  @media (min-width: 640px) { dl div { grid-template-columns: 190px 1fr; align-items: baseline; } }
 </style>

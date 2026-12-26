@@ -1,14 +1,31 @@
 {
-  "businessName": "Enovate Advisory Solutions",
-  "founder": "Emily Passmore",
-  "tagline": "Practical support for growing businesses",
+  "businessName": "Enovate Advisory Solutions and Business Services",
+  "legalName": "Enovate Advisory Solutions and Business Services Ltd",
+  "companyNumber": "17610638",
+  "registeredOffice": "",
+  "icoNumber": "",
+  "privacyEmail": "",
+  "emailProvider": "",
+  "bookingTool": "",
+  "policiesUpdated": "26 December 2026",
   "email": "",
   "phone": "",
   "bookingUrl": "",
-  "bookingButtonText": "Book a discovery call",
-  "location": "Based in South Yorkshire",
-  "locationDetail": "Based in South Yorkshire and working mostly around Barnsley and Sheffield, with the flexibility to travel wherever you are.",
-  "areasServed": ["Barnsley", "Sheffield", "Rotherham", "Doncaster", "South Yorkshire"],
-  "promise": "We work alongside you to make your business run better — then equip your people to keep it that way.",
+  "bookingButtonText": "Book a free call",
+  "line": "We don’t just advise. We implement.",
+  "description": "Implementation and transformation specialist for growing businesses, based in South Yorkshire.",
+  "places": "Barnsley · Sheffield · Rotherham · Doncaster · and further afield",
+  "areasServed": [
+    "Barnsley",
+    "Sheffield",
+    "Rotherham",
+    "Doncaster",
+    "South Yorkshire"
+  ],
+  "promises": [
+    "No long-term retainers",
+    "Your business lead",
+    "Price agreed first"
+  ],
   "linkedinUrl": ""
 }

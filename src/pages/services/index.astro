@@ -1,49 +1,40 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import AreaCards from '../../components/AreaCards.astro';
+import BookButton from '../../components/BookButton.astro';
+import HireOrSkill from '../../components/HireOrSkill.astro';
+import Pricing from '../../components/Pricing.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import services from '../../data/services.json';
+import page from '../../data/what-we-do.json';
+import areas from '../../data/areas.json';
 ---
 
-<BaseLayout title={services.seoTitle} description={services.seoDescription}>
-  <PageHero
-    eyebrow="Enovate Advisory Solutions"
-    title={services.heading}
-    lead={services.intro}
-    crumbs={[{ label: 'Services' }]}
-  />
+<BaseLayout title={page.seoTitle} description={page.seoDescription}>
+  <PageHero eyebrow={page.eyebrow} title={areas.heading} accent={areas.headingAccent} lead={areas.intro} crumbs={[{ label: 'What we do' }]} />
 
-  <section class="section">
+  <section class="section areas">
+    <div class="container"><AreaCards level="h2" /></div>
+  </section>
+
+  <section class="section section--sage unsure">
     <div class="container">
-      <div class="grid grid--3">
-        {
-          services.pages.map((p) => (
-            <a class="card card--link" href={`/services/${p.slug}/`}>
-              <h2 class="h3">{p.title}</h2>
-              <p>{p.summary}</p>
-              <ul class="tick-list">
-                {p.services.map((s) => <li>{s.name}</li>)}
-              </ul>
-              <span class="card__more">Find out more →</span>
-            </a>
-          ))
-        }
+      <div>
+        <h2>{page.unsureHeading}</h2>
+        <p>{page.unsureText}</p>
       </div>
+      <BookButton />
     </div>
   </section>
 
-  <section class="section section--tint">
-    <div class="container narrow">
-      <h2>{services.approachHeading}</h2>
-      <p class="lead">{services.approachText}</p>
-      <p>Need hands-on admin or coordination support as well? <a href="/business-services/">See Enovate Business Services</a>.</p>
-    </div>
-  </section>
-
+  <HireOrSkill />
+  <Pricing />
   <CtaBand />
 </BaseLayout>
 
 <style>
-  .h3 { font-size: 1.3rem; }
-  .card .tick-list { margin-top: 16px; }
+  .areas { padding-top: 0; }
+  .unsure { padding-block: 48px; }
+  .unsure .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+  .unsure p { margin-top: 6px; }
 </style>

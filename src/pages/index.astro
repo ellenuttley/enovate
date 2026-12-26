@@ -1,183 +1,70 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BookButton from '../components/BookButton.astro';
-import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import AreaStrip from '../components/AreaStrip.astro';
+import SupportGap from '../components/SupportGap.astro';
+import Moments from '../components/Moments.astro';
+import AreaCards from '../components/AreaCards.astro';
+import Hands from '../components/Hands.astro';
+import SectorCards from '../components/SectorCards.astro';
+import LeftWith from '../components/LeftWith.astro';
 import Testimonials from '../components/Testimonials.astro';
+import CtaBand from '../components/CtaBand.astro';
 import home from '../data/home.json';
-import site from '../data/site.json';
-import services from '../data/services.json';
+import areas from '../data/areas.json';
 import sectors from '../data/sectors.json';
-import how from '../data/how-we-work.json';
-import biz from '../data/business-services.json';
-
-const lowestPlan = biz.plans.find((p) => p.price.startsWith('From'));
+import site from '../data/site.json';
 ---
 
 <BaseLayout title={home.seoTitle} description={home.seoDescription}>
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <span class="eyebrow">{home.heroEyebrow}</span>
-        <h1>{home.heroHeadline}</h1>
-        <p class="hero-sub">{home.heroSubheadline}</p>
-        <div class="btn-row">
-          <BookButton />
-          <a class="btn btn--outline" href="/services/">Explore our services</a>
-        </div>
-        <p class="hero-location">{site.location} · Working with businesses across {site.areasServed.slice(0, 4).join(', ')}</p>
-      </div>
-      <aside class="hero-card" aria-label="Our approach">
-        <p class="hero-card__label">Our approach</p>
-        <ol>
-          {how.steps.map((s) => <li><strong>{s.name}</strong></li>)}
-        </ol>
-        <p class="hero-card__foot">Practical change with a supported handover, so improvements last.</p>
-      </aside>
-    </div>
-  </section>
+  <PageHero tone="teal" strip eyebrow={home.eyebrow} title={home.heading} accent={home.headingAccent} lead={home.text}>
+    <a slot="buttons" class="btn btn--white-outline" href="/services/">See what we do</a>
+    <p slot="after" class="small places">{site.places}</p>
+    <AreaStrip slot="strip" />
+  </PageHero>
 
-  <section class="section">
-    <div class="container narrow">
-      <p class="lead intro-lead">{home.leadParagraph}</p>
-    </div>
-  </section>
+  <SupportGap />
 
-  <section class="section section--tint">
-    <div class="container">
-      <div class="section-head">
-        <h2>{home.problemsHeading}</h2>
-        <p class="lead">{home.problemsIntro}</p>
-      </div>
-      <div class="grid grid--3">
-        {
-          home.problems.map((p) => (
-            <article class="card problem">
-              <h3>{p.challenge}</h3>
-              <p>{p.response}</p>
-              <p class="problem__outcome">{p.outcome}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">What we do</span>
-        <h2>{home.waysHeading}</h2>
-      </div>
-      <div class="grid grid--2">
-        <div class="card way">
-          <h3>Enovate Advisory Solutions</h3>
-          <p>Operational transformation, workflow audits, process redesign, software configuration, playbooks and structured project sprints, finished with a supported handover.</p>
-          <ul class="tick-list">
-            {services.pages.map((p) => <li><a href={`/services/${p.slug}/`}>{p.title}</a></li>)}
-          </ul>
-          <a class="card__more" href="/services/">See advisory services →</a>
-        </div>
-        <div class="card way">
-          <h3>Enovate Business Services</h3>
-          <p>Hands-on back-office administration, inbox and diary management, routine operational coordination and event management.</p>
-          <ul class="tick-list">
-            {biz.areas.slice(0, 5).map((a) => <li>{a.name}</li>)}
-          </ul>
-          <a class="card__more" href="/business-services/">
-            See support plans{lowestPlan ? ` (${lowestPlan.price.toLowerCase()} a month)` : ''} →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--tint">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">How we work</span>
-        <h2>Clear thinking, practical implementation and a supported handover</h2>
-      </div>
-      <ol class="steps">
-        {
-          how.steps.map((s, i) => (
-            <li class="step">
-              <span class="step__num" aria-hidden="true">{i + 1}</span>
-              <h3>{s.name}</h3>
-              <p>{s.description}</p>
-            </li>
-          ))
-        }
-      </ol>
-      <p style="margin-top:28px"><a href="/how-we-work/">More about how we work →</a></p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Sectors</span>
-        <h2>{sectors.heading}</h2>
-        <p class="lead">{sectors.intro}</p>
-      </div>
-      <div class="grid grid--4">
-        {
-          sectors.sectors.map((s) => (
-            <a class="card card--link" href={`/sectors/${s.slug}/`}>
-              <h3>{s.name}</h3>
-              <p>{s.summary}</p>
-              <span class="card__more">Learn more →</span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="section easy">
-    <div class="container easy-inner">
-      <p class="easy-mark" aria-hidden="true">EAS<span>+</span>Y</p>
+  <section class="section section--sage">
+    <div class="container split">
+      <h2>{home.peopleHeading}</h2>
       <div>
-        <h2>{home.easyHeading}</h2>
-        <p class="lead">{home.easyText}</p>
+        <p>{home.peopleText}</p>
+        <p class="statement">{home.peopleLine}</p>
       </div>
+    </div>
+  </section>
+
+  <Moments />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>{areas.heading}</h2>
+        <p>{areas.intro}</p>
+      </div>
+      <AreaCards />
+    </div>
+  </section>
+
+  <Hands />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>{sectors.heading}</h2>
+        <p>{sectors.intro}</p>
+      </div>
+      <SectorCards />
     </div>
   </section>
 
   <Testimonials />
-
+  <LeftWith />
   <CtaBand />
 </BaseLayout>
 
 <style>
-  .hero { background: linear-gradient(165deg, var(--purple-50) 0%, var(--white) 65%); padding-block: clamp(48px, 8vw, 104px); border-bottom: 1px solid var(--line); }
-  .hero-inner { display: grid; gap: 40px; align-items: center; }
-  @media (min-width: 960px) { .hero-inner { grid-template-columns: 1.35fr 1fr; gap: 64px; } }
-  .hero-sub { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); color: var(--ink-soft); margin-bottom: 28px; max-width: 600px; }
-  .hero-location { margin-top: 20px; font-size: 0.95rem; color: var(--ink-soft); }
-  .hero-card { background: var(--purple-700); color: #e9e4f4; border-radius: 20px; padding: clamp(24px, 4vw, 36px); box-shadow: var(--shadow); }
-  .hero-card ol { list-style: none; counter-reset: s; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; }
-  .hero-card li { counter-increment: s; display: flex; align-items: center; gap: 14px; font-size: 1.15rem; color: var(--white); }
-  .hero-card li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--green-600); font-weight: 800; font-size: 0.95rem; }
-  .hero-card__label { font-weight: 700; color: #7fd6ac; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; }
-  .hero-card__foot { margin: 0; font-size: 0.95rem; }
-
-  .intro-lead { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); color: var(--ink); text-align: center; margin: 0; }
-
-  .problem h3 { font-size: 1.1rem; }
-  .problem p { color: var(--ink-soft); }
-  .problem__outcome { color: var(--green-700) !important; font-weight: 700; }
-
-  .way h3 { font-size: 1.4rem; }
-  .way .tick-list { margin: 18px 0 8px; }
-
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
-  .step { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .step__num { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--purple-700); color: var(--white); font-weight: 800; margin-bottom: 14px; }
-  .step h3 { margin-bottom: 0.3em; }
-  .step p { margin: 0; color: var(--ink-soft); font-size: 0.97rem; }
-
-  .easy-inner { display: grid; gap: 24px; align-items: center; }
-  @media (min-width: 860px) { .easy-inner { grid-template-columns: auto 1fr; gap: 56px; } }
-  .easy-mark { margin: 0; font-size: clamp(3.5rem, 2.5rem + 5vw, 6.5rem); font-weight: 800; line-height: 1; color: var(--purple-700); letter-spacing: -0.03em; }
-  .easy-mark span { color: var(--green-600); }
+  .places { margin-top: 24px; }
+  .statement { margin-top: 24px; }
 </style>

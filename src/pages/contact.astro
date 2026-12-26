@@ -2,17 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import contact from '../data/contact.json';
+import shared from '../data/shared.json';
 import site from '../data/site.json';
-import services from '../data/services.json';
+import areas from '../data/areas.json';
+import HowToStart from '../components/HowToStart.astro';
 ---
 
 <BaseLayout title={contact.seoTitle} description={contact.seoDescription}>
-  <PageHero eyebrow="Contact" title={contact.heading} lead={contact.intro} crumbs={[{ label: 'Contact' }]} showButton={false} />
+  <PageHero eyebrow={contact.eyebrow} title={contact.heading} accent={contact.headingAccent} lead={contact.intro} crumbs={[{ label: 'Contact' }]} showButton={false} />
 
-  <section class="section">
+  <section class="section form-section">
     <div class="container contact-grid">
       <div class="card form-card">
-        <h2 class="h3">{contact.formHeading}</h2>
+        <h2>{contact.formHeading}</h2>
         <!-- Netlify Forms picks this form up automatically and emails each submission. -->
         <form name="contact" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website">
           <input type="hidden" name="form-name" value="contact" />
@@ -40,13 +42,11 @@ import services from '../data/services.json';
             <label for="interest">What can we help with?</label>
             <select id="interest" name="interest">
               <option value="Not sure yet">Not sure yet</option>
-              {services.pages.map((p) => <option value={p.title}>{p.title}</option>)}
-              <option value="Business Services support plan">Business Services support plan</option>
-              <option value="Project sprint">Project sprint</option>
+              {areas.areas.map((a) => <option value={a.name}>{a.name}</option>)}
             </select>
           </div>
           <div class="field">
-            <label for="message">Tell us a little about your business and what's getting in the way</label>
+            <label for="message">Tell us a little about your business and what you want to change</label>
             <textarea id="message" name="message" rows="6" required></textarea>
           </div>
           <div class="field">
@@ -57,58 +57,59 @@ import services from '../data/services.json';
               <option>Video call</option>
             </select>
           </div>
-          <p class="privacy-note">We will only use your details to reply to your enquiry. See our <a href="/privacy/">privacy policy</a>.</p>
           <button class="btn btn--primary" type="submit">Send message</button>
+          <p class="small privacy-note">We’ll use your details to reply to your enquiry. See our <a href="/privacy-policy/">privacy policy</a>.</p>
         </form>
       </div>
 
       <aside class="contact-side">
-        <div class="card">
-          <h2 class="h3">Book a discovery call</h2>
+        <div>
+          <h2>{site.bookingButtonText}</h2>
           {
             site.bookingUrl ? (
               <>
-                <p>Choose a time that suits you for a discovery conversation.</p>
+                <p>Choose a time that suits you.</p>
                 <a class="btn btn--primary" href={site.bookingUrl} target="_blank" rel="noopener">{site.bookingButtonText}</a>
               </>
             ) : (
-              <p>Send a message using the form and we will be in touch to arrange a discovery conversation at a time that suits you.</p>
+              <p>Send us a message and we’ll be in touch to arrange a time that suits you.</p>
             )
           }
         </div>
-        <div class="card">
-          <h2 class="h3">Where we work</h2>
-          <p>{site.locationDetail}</p>
+        <div>
+          <h2>Where we work</h2>
+          <p>Based in South Yorkshire.<br />{site.places}</p>
           {site.email && <p><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>}
           {site.phone && <p><strong>Phone:</strong> <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>}
         </div>
       </aside>
     </div>
   </section>
+
+  <HowToStart heading={shared.cta.heading} />
 </BaseLayout>
 
 <style>
-  .contact-grid { display: grid; gap: 28px; align-items: start; }
-  @media (min-width: 960px) { .contact-grid { grid-template-columns: 1.4fr 1fr; gap: 40px; } }
-  .contact-side { display: grid; gap: 20px; }
-  .h3 { font-size: 1.35rem; }
-  .field { display: grid; gap: 6px; margin-bottom: 18px; }
-  label { font-weight: 700; color: var(--purple-700); font-size: 0.97rem; }
-  .optional { font-weight: 500; color: var(--ink-soft); }
+  .form-section { padding-top: 0; }
+  .contact-grid { display: grid; gap: 40px; align-items: start; }
+  @media (min-width: 960px) { .contact-grid { grid-template-columns: 7fr 4fr; gap: 72px; } }
+  .contact-side { display: grid; gap: 32px; }
+  h2 { font-size: 1.375rem; line-height: 1.35; margin-bottom: 10px; }
+  .form-card h2 { font-size: 1.625rem; margin-bottom: 22px; }
+  .field { display: grid; gap: 6px; margin-bottom: 20px; }
+  label { font-weight: 600; color: var(--enovate-teal); }
+  .optional { font-weight: 400; color: var(--enovate-ink); }
   input, select, textarea {
-    font: inherit;
-    font-size: 1rem; /* 16px+ stops iPhones zooming in on focus */
+    font: inherit; /* 16px stops iPhones zooming in on focus */
     width: 100%;
-    min-height: 48px;
+    min-height: 50px;
     padding: 12px 14px;
-    border: 1px solid #cdc8d8;
-    border-radius: 10px;
-    background: var(--white);
-    color: var(--ink);
+    border: 1px solid color-mix(in srgb, var(--enovate-teal) 60%, var(--enovate-white));
+    border-radius: 12px;
+    background: var(--enovate-white);
+    color: var(--enovate-ink);
   }
   textarea { resize: vertical; }
-  input:focus, select:focus, textarea:focus { outline: 3px solid rgb(18 147 142 / 35%); border-color: var(--teal-600); }
-  .privacy-note { font-size: 0.9rem; color: var(--ink-soft); }
-  form .btn { width: 100%; }
-  @media (min-width: 600px) { form .btn { width: auto; } }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { border-radius: 12px; outline-offset: 1px; }
+  .privacy-note { margin: 16px 0 0; }
 </style>
