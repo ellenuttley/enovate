@@ -1,62 +1,75 @@
 ---
 import site from '../data/site.json';
-import services from '../data/services.json';
+import areas from '../data/areas.json';
 import sectors from '../data/sectors.json';
-const year = new Date().getFullYear();
+import Todo from './Todo.astro';
+const year = Math.max(2026, new Date().getFullYear());
+// TODO: add the company's tax registration number here once it has one.
 ---
 
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-brand">
-      <img src="/images/enovate-logo.webp" alt="Enovate Advisory Solutions and Business Services" width="486" height="127" loading="lazy" />
-      <p>{site.promise}</p>
-      <p class="footer-location">{site.location}</p>
-      {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
-      {site.phone && <p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>}
+<footer class="site-footer on-dark">
+  <div class="shapes" aria-hidden="true"><span class="shape shape--glow"></span></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/brand/logos/logo5-reversed.svg" alt="Enovate Advisory Solutions and Business Services" width="172" height="42" loading="lazy" />
+        <p class="footer-line">{site.line}</p>
+        <p>{site.description}</p>
+        {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
+        {site.phone && <p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>}
+      </div>
+
+      <nav aria-label="What we do">
+        <h2>What we do</h2>
+        <ul>{areas.areas.map((a) => <li><a href={`/${a.slug}/`}>{a.name}</a></li>)}</ul>
+      </nav>
+
+      <nav aria-label="Sectors">
+        <h2>Sectors</h2>
+        <ul>{sectors.sectors.map((s) => <li><a href={`/sectors/${s.slug}/`}>{s.name}</a></li>)}</ul>
+      </nav>
+
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/how-we-work/">How we work</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/our-story/">Our story</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy policy</a></li>
+          <li><a href="/cookie-policy/">Cookie policy</a></li>
+        </ul>
+      </nav>
     </div>
 
-    <nav aria-label="Advisory services">
-      <h2>Advisory services</h2>
-      <ul>
-        {services.pages.map((p) => <li><a href={`/services/${p.slug}/`}>{p.menuTitle}</a></li>)}
-        <li><a href="/business-services/">Business Services</a></li>
-      </ul>
-    </nav>
+    <ul class="promises">{site.promises.map((p) => <li>{p}</li>)}</ul>
 
-    <nav aria-label="Sectors">
-      <h2>Sectors</h2>
-      <ul>
-        {sectors.sectors.map((s) => <li><a href={`/sectors/${s.slug}/`}>{s.name}</a></li>)}
-      </ul>
-    </nav>
-
-    <nav aria-label="Company">
-      <h2>Company</h2>
-      <ul>
-        <li><a href="/how-we-work/">How we work</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><a href="/privacy/">Privacy policy</a></li>
-      </ul>
-    </nav>
-  </div>
-  <div class="container footer-bottom">
-    <p>&copy; {year} {site.businessName}. Enovate Business Services is a service of {site.businessName}.</p>
-    <p>Serving {site.areasServed.slice(0, 4).join(', ')} and beyond.</p>
+    <div class="footer-bottom">
+      <p>&copy; {year} Enovate Advisory Solutions. Enovate Business Services is a service of Enovate Advisory Solutions.</p>
+      <p>Serving Barnsley, Sheffield, Rotherham, Doncaster and further afield.</p>
+      <p>Company number {site.companyNumber}, registered in England and Wales. Registered office: <Todo value={site.registeredOffice} label="registered office address" /></p>
+    </div>
   </div>
 </footer>
 
 <style>
-  .site-footer { background: var(--purple-50); border-top: 1px solid var(--line); padding-top: 56px; font-size: 0.95rem; }
-  .footer-grid { display: grid; gap: 32px; grid-template-columns: 1fr; }
-  @media (min-width: 720px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
-  .footer-brand img { height: 52px; width: auto; margin-bottom: 16px; }
-  .footer-brand p { color: var(--ink-soft); max-width: 340px; }
-  .footer-location { font-weight: 700; color: var(--purple-700) !important; }
-  .site-footer h2 { font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
-  .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
-  .site-footer nav a { color: var(--ink); text-decoration: none; display: inline-block; padding: 4px 0; }
-  .site-footer nav a:hover { color: var(--green-700); text-decoration: underline; }
-  .footer-bottom { margin-top: 40px; padding-block: 20px 28px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--ink-soft); font-size: 0.875rem; }
-  .footer-bottom p { margin: 0; }
+  .site-footer { position: relative; background: var(--enovate-midnight); padding-block: 72px 32px; font-size: 0.9375rem; }
+  .shape { width: 420px; height: 340px; right: -260px; bottom: -210px; }
+  @media (max-width: 1399px) { .shape { display: none; } }
+  .footer-grid { display: grid; gap: 40px 32px; }
+  @media (min-width: 640px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.7fr 1.2fr 1.4fr 0.8fr; } }
+  .footer-brand img { height: 42px; width: auto; margin-bottom: 24px; }
+  .footer-brand p { max-width: 320px; }
+  .footer-line { font-size: 1.125rem; font-weight: 700; color: var(--enovate-white); }
+  h2 { font-size: 0.9375rem; line-height: 1.5; letter-spacing: 0; margin-bottom: 10px; }
+  .on-dark h2 { color: var(--enovate-violet-tint); }
+  nav ul { list-style: none; padding: 0; margin: 0; }
+  nav a { display: inline-block; padding: 5px 0; text-decoration: none; }
+  .site-footer nav a { color: var(--enovate-white); }
+  .site-footer nav a:hover { color: var(--enovate-violet-tint); text-decoration: underline; }
+  .promises { list-style: none; margin: 56px 0 0; padding: 22px 0; border-block: 1px solid var(--enovate-on-dark-line); display: grid; gap: 10px 24px; font-size: 1.0625rem; font-weight: 700; color: var(--enovate-white); }
+  @media (min-width: 760px) { .promises { grid-template-columns: repeat(3, auto); justify-content: space-between; } }
+  .footer-bottom { margin-top: 24px; font-size: 0.875rem; }
+  .footer-bottom p { margin: 0 0 4px; }
 </style>

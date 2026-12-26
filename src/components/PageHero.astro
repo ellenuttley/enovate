@@ -1,18 +1,31 @@
 ---
+import Accent from './Accent.astro';
 import BookButton from './BookButton.astro';
+import { rich } from '../lib';
 
 interface Crumb { label: string; href?: string }
 interface Props {
   eyebrow?: string;
   title: string;
+  accent?: string;
   lead?: string;
   crumbs?: Crumb[];
   showButton?: boolean;
+  tone?: 'white' | 'teal' | 'mist';
+  /** Leaves room for an area strip slotted along the bottom edge */
+  strip?: boolean;
 }
-const { eyebrow, title, lead, crumbs = [], showButton = true } = Astro.props;
+const { eyebrow, title, accent, lead, crumbs = [], showButton = true, tone = 'white', strip = false } = Astro.props;
+const dark = tone === 'teal';
 ---
 
-<section class="page-hero">
+<section class:list={['hero', `hero--${tone}`, { 'on-dark': dark, 'hero--strip': strip }]}>
+  {tone !== 'mist' && (
+    <div class="shapes" aria-hidden="true">
+      <span class:list={['shape', 'hero-shape', dark ? 'shape--violet' : 'shape--sage']}></span>
+      {dark && !strip && <span class="shape shape--small shape--glow hero-shape-small"></span>}
+    </div>
+  )}
   <div class="container">
     {
       crumbs.length > 0 && (
@@ -26,9 +39,54 @@ const { eyebrow, title, lead, crumbs = [], showButton = true } = Astro.props;
         </nav>
       )
     }
-    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-    <h1>{title}</h1>
-    {lead && <p class="lead">{lead}</p>}
-    {showButton && <div class="btn-row" style="margin-top:24px"><BookButton /></div>}
+    <div class="hero-copy">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1><Accent text={title} accent={accent} tint={dark} /></h1>
+      {lead && <p class="lead" set:html={rich(lead)} />}
+      <slot name="copy" />
+      {showButton && (
+        <div class="btn-row">
+          <BookButton variant={dark ? 'white' : 'primary'} />
+          <slot name="buttons" />
+        </div>
+      )}
+      <slot name="after" />
+    </div>
+    <slot name="strip" />
   </div>
 </section>
+
+<style>
+  .hero { position: relative; padding-block: clamp(40px, 6vw, 72px) clamp(56px, 7vw, 88px); }
+  .hero--teal { background: var(--enovate-teal); }
+  .hero--mist { background: var(--enovate-mist); padding-bottom: clamp(40px, 5vw, 64px); }
+  .hero--strip { padding-bottom: 0; }
+  .hero-copy { max-width: 700px; }
+  .hero-copy .lead { max-width: 600px; margin: 24px 0 0; }
+
+  /* One large shape cropped off the top right, one small partner */
+  .hero-shape { width: 520px; height: 480px; top: -120px; right: -150px; }
+  .hero-shape-small { width: 130px; height: 110px; right: 330px; bottom: -56px; }
+  @media (min-width: 1400px) { .hero-shape { width: 680px; height: 600px; right: -120px; } .hero-shape-small { right: 480px; } }
+  /* On white the shape finishes inside the hero, so it never ends in a hard line */
+  .hero--white .hero-shape { height: calc(100% + 10px); max-height: 600px; }
+  @media (max-width: 1099px) {
+    .hero .hero-shape { width: 300px; height: 280px; top: -90px; right: -130px; }
+    .hero-shape-small { display: none; }
+  }
+  @media (max-width: 899px) {
+    /* The shape keeps its own space above the text */
+    .hero { padding-top: 116px; }
+    .hero--mist { padding-top: 40px; }
+    .hero .hero-shape { width: 190px; height: 170px; top: -84px; right: -50px; }
+    .breadcrumbs { position: absolute; top: -84px; left: 0; right: 150px; }
+    .hero--mist .breadcrumbs { position: static; }
+    .hero:not(.hero--mist) .breadcrumbs li:nth-child(n + 3) { display: none; } /* the headline already says it */
+  }
+
+  .breadcrumbs { font-size: 0.875rem; margin-bottom: 28px; }
+  .breadcrumbs ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .breadcrumbs li + li::before { content: '/'; margin-right: 8px; color: var(--enovate-violet); }
+  .hero--teal .breadcrumbs li + li::before { color: var(--enovate-violet-tint); }
+  .hero:not(.hero--teal) .breadcrumbs a { color: var(--enovate-teal); }
+</style>

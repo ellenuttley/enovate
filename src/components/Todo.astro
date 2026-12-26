@@ -1,0 +1,7 @@
+---
+// Shows the saved value, or a clearly marked TODO until it is filled in at /admin/.
+interface Props { value: string; label: string }
+const { value, label } = Astro.props;
+---
+
+{value ? value : <span class="todo">TODO: {label}</span>}

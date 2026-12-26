@@ -3,9 +3,9 @@ interface Props { faqs: { question: string; answer: string }[]; heading?: string
 const { faqs, heading = 'Frequently asked questions' } = Astro.props;
 ---
 
-<section class="section section--tint">
-  <div class="container narrow">
-    <div class="section-head"><h2>{heading}</h2></div>
+<section class="section">
+  <div class="container split">
+    <h2>{heading}</h2>
     <div class="faq">
       {
         faqs.map((f) => (
@@ -18,3 +18,14 @@ const { faqs, heading = 'Frequently asked questions' } = Astro.props;
     </div>
   </div>
 </section>
+
+<style>
+  .faq { border-bottom: 1px solid var(--enovate-border); }
+  details { border-top: 1px solid var(--enovate-border); }
+  summary { cursor: pointer; list-style: none; position: relative; padding: 18px 44px 18px 0; font-weight: 700; color: var(--enovate-teal); }
+  summary::-webkit-details-marker { display: none; }
+  summary::before, summary::after { content: ''; position: absolute; right: 6px; top: 50%; width: 16px; height: 2.5px; border-radius: 2px; background: var(--enovate-violet); }
+  summary::after { transform: rotate(90deg); }
+  details[open] summary::after { display: none; }
+  details p { padding: 0 44px 20px 0; margin: 0; }
+</style>

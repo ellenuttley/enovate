@@ -8,9 +8,9 @@ const items = proof.testimonials as Testimonial[];
 
 {
   items.length > 0 && (
-    <section class="section section--tint">
+    <section class="section">
       <div class="container">
-        <div class="section-head section-head--center">
+        <div class="section-head">
           <h2>{proof.testimonialsHeading}</h2>
         </div>
         <div class="grid grid--3">
@@ -31,7 +31,7 @@ const items = proof.testimonials as Testimonial[];
 
 <style>
   .quote { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-  .quote blockquote { margin: 0; font-size: 1.05rem; color: var(--ink); }
-  .quote figcaption { display: grid; color: var(--ink-soft); font-size: 0.95rem; }
-  .quote strong { color: var(--purple-700); }
+  .quote blockquote { margin: 0; font-size: 1.05rem; }
+  .quote figcaption { display: grid; font-size: 0.95rem; }
+  .quote strong { color: var(--enovate-teal); }
 </style>

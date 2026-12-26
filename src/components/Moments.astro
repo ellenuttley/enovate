@@ -1,0 +1,53 @@
+---
+import shared from '../data/shared.json';
+const { moments } = shared;
+---
+
+<section class="section section--mist">
+  <div class="container">
+    <div class="section-head"><h2>{moments.heading}</h2></div>
+    <ol class="moments">
+      {
+        moments.items.map((m, i) => (
+          <li class="card">
+            <span class="badge" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>“{m.quote}”</h3>
+              <p>{m.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    {/* The space between the login and the report is the missing middle */}
+    <div class="middle">
+      <p class="end">{moments.suppliers}</p>
+      <span class="space" aria-hidden="true"></span>
+      <p class="end">{moments.advisers}</p>
+      <p class="answer"><strong>{moments.middle}</strong></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .moments { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+  .moments li { display: flex; gap: 18px; }
+  .moments h3 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); line-height: 1.3; }
+  @media (min-width: 900px) {
+    .moments { grid-template-columns: 1fr 1fr; gap: 24px; padding-bottom: 40px; }
+    .moments li { padding: 32px; }
+    .moments li:nth-child(even) { position: relative; top: 40px; }
+  }
+
+  .middle { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 12px; }
+  .end { margin: 0; padding: 20px 24px; background: var(--enovate-white); border: 1px solid var(--enovate-border); border-radius: var(--radius); font-weight: 600; }
+  .space { display: none; }
+  .answer { margin: 0; padding: clamp(24px, 4vw, 40px); background: var(--enovate-violet); border-radius: 20px; font-size: clamp(1.3rem, 1.1rem + 1vw, 1.75rem); line-height: 1.35; letter-spacing: -0.015em; }
+  .answer strong { color: var(--enovate-white); }
+  @media (min-width: 900px) {
+    .middle { grid-template-columns: 1fr 1.5fr 1fr; gap: 0; }
+    .end { align-self: end; }
+    .space { display: block; align-self: end; height: 32px; border-top: 2px dashed var(--enovate-violet); }
+    .answer { grid-column: 2; }
+  }
+</style>

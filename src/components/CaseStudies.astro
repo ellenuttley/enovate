@@ -19,7 +19,7 @@ const items = sector ? all.filter((c) => c.sector === sector) : all;
         <div class="grid grid--2">
           {items.map((c) => (
             <article class="card">
-              {c.client && <span class="eyebrow">{c.client}</span>}
+              {c.client && <p class="eyebrow">{c.client}</p>}
               <h3>{c.title}</h3>
               <p><strong>The challenge:</strong> {c.challenge}</p>
               <p><strong>What we did:</strong> {c.approach}</p>

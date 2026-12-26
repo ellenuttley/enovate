@@ -1,0 +1,8 @@
+---
+// Highlights one phrase of a headline: violet underline on light, Violet Tint on teal.
+interface Props { text: string; accent?: string; tint?: boolean }
+const { text, accent = '', tint = false } = Astro.props;
+const at = accent ? text.indexOf(accent) : -1;
+---
+
+{at < 0 ? text : <>{text.slice(0, at)}<span class={tint ? 'accent-tint' : 'enovate-underline'}>{accent}</span>{text.slice(at + accent.length)}</>}

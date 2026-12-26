@@ -1,0 +1,13 @@
+---
+import shared from '../data/shared.json';
+interface Props { tone?: 'mist' | 'white' }
+const { tone = 'mist' } = Astro.props;
+const { left } = shared;
+---
+
+<section class={`section section--${tone}`}>
+  <div class="container split">
+    <h2>{left.heading}</h2>
+    <ul class="ticks ticks--2">{left.items.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</section>
