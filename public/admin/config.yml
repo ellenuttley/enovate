@@ -707,6 +707,10 @@ collections:
           - name: entryProject
             label: Suggested first project
             widget: string
+          - name: entryDetail
+            label: What the first project involves
+            widget: text
+            hint: One or two sentences about this sector's first piece of work.
           - name: areas
             label: Areas to show, in order
             widget: select
@@ -734,6 +738,8 @@ collections:
         - name: eyebrow
           label: Small text above heading
           widget: string
+          required: false
+          hint: Optional. Leave empty if it would only repeat the page name.
         - name: heading
           label: Heading
           widget: string
@@ -785,6 +791,8 @@ collections:
         - name: eyebrow
           label: Small text above heading
           widget: string
+          required: false
+          hint: Optional. Leave empty if it would only repeat the page name.
         - name: heading
           label: Heading
           widget: string
@@ -872,6 +880,8 @@ collections:
         - name: eyebrow
           label: Small text above heading
           widget: string
+          required: false
+          hint: Optional. Leave empty if it would only repeat the page name.
         - name: heading
           label: Heading
           widget: string

@@ -29,7 +29,6 @@ const schema = [
 
 <BaseLayout title={sector.seoTitle} description={sector.seoDescription} schema={schema}>
   <PageHero
-    eyebrow="Sectors"
     title={sector.name}
     accent={sector.headingAccent}
     lead={sector.intro}
@@ -45,7 +44,7 @@ const schema = [
       <aside class="card start">
         <p class="eyebrow">A good place to start</p>
         <h3>{sector.entryProject}</h3>
-        <p>One clear piece of work, with named deliverables, a handover and an agreed end date.</p>
+        <p>{sector.entryDetail}</p>
         <a class="btn btn--primary" href="/contact/">Talk to us about this</a>
       </aside>
     </div>

@@ -9,8 +9,7 @@ const nav = [
   {
     label: 'What we do',
     href: '/services/',
-    // The first mention of Enovate Many Minds on every page is this one, so it carries the ™.
-    children: areas.areas.map((a) => ({ label: a.name + (a.trademark ? '™' : ''), href: `/${a.slug}/` })),
+    children: areas.areas.map((a) => ({ label: a.name, href: `/${a.slug}/` })),
   },
   {
     label: 'Sectors',

@@ -17,10 +17,11 @@
         "Rotas",
         "Service documentation",
         "Governance records",
-        "Process consistency",
+        "Everyone doing the job the same way",
         "Audit readiness"
       ],
       "entryProject": "A review of your documentation and onboarding",
+      "entryDetail": "We’d go through your onboarding and documents with you, agree what to fix first, then hand it over to a named owner.",
       "headingAccent": "Care",
       "areas": [
         "enovate-many-minds",
@@ -43,6 +44,7 @@
         "Appointment processes"
       ],
       "entryProject": "Your client journey and workflow, improved and written down",
+      "entryDetail": "We’d follow one client from first enquiry to a closed file, write down who does what at each step, and fix the gaps with your team.",
       "headingAccent": "Regulated",
       "areas": [
         "projects-and-implementation",
@@ -65,6 +67,7 @@
         "Hand-offs between office and field teams"
       ],
       "entryProject": "A review of how a job runs, from booking to sign-off",
+      "entryDetail": "We’d follow one job from the first phone call to sign-off, find where it waits between the office and the field, and fix those hand-offs with your team.",
       "headingAccent": "Field services",
       "areas": [
         "projects-and-implementation",
@@ -78,16 +81,17 @@
       "seoTitle": "Support for live experiences, workshops and events | Enovate",
       "seoDescription": "Events support in South Yorkshire and further afield: venues, suppliers, attendee communications, briefings and logistics on the day.",
       "summary": "Venues, suppliers, attendee comms and day-of logistics.",
-      "intro": "A good event depends on a lot of moving parts coming together on the day. We can build a playbook your team uses every time, or give you extra hands for one event.",
+      "intro": "Someone has to know when the suppliers arrive, who has the guest list and whether the microphone works. We can build a playbook your team uses every time, or give you extra hands for one event.",
       "needs": [
         "Venue and supplier coordination",
         "Attendee communications",
         "Briefing materials",
-        "Event operations",
+        "Running things on the day",
         "Tech checks",
         "Post-event action notes"
       ],
       "entryProject": "An events playbook, or support with one event",
+      "entryDetail": "We’d write down how your events run, so the next one doesn’t depend on anyone’s memory. Or we’ll work alongside you on a single event.",
       "headingAccent": "Live experiences",
       "areas": [
         "business-services",
