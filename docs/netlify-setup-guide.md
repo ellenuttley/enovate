@@ -60,7 +60,7 @@ If Emily buys the extra domains from the overview (`.com` and the Business Servi
 
 ### Email on the domain
 
-Netlify hosts websites, not mailboxes. Emily's mailbox is with IONOS (IONOS Mail Basic). Each provider gives `MX` records to add in the DNS settings (in Netlify, if using Netlify DNS). Once it's working, update the form notification email (Part 2) and the contact email in the admin panel.
+Netlify hosts websites, not mailboxes. Email for the domain goes to Google Workspace (the domain's MX record points to Google). Leave the MX and TXT records in IONOS as they are. Each provider gives `MX` records to add in the DNS settings (in Netlify, if using Netlify DNS). Once it's working, update the form notification email (Part 2) and the contact email in the admin panel.
 
 ## Part 5: Get found on Google (after launch)
 

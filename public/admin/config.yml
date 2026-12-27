@@ -62,7 +62,7 @@ collections:
             label: Email provider name (privacy policy)
             widget: string
             required: false
-            hint: The company that hosts the business mailbox, e.g. IONOS.
+            hint: The company that hosts the business mailbox, e.g. Google Workspace.
           - name: bookingTool
             label: Booking tool name (privacy policy)
             widget: string
