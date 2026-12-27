@@ -1,0 +1,158 @@
+{
+  "gap": {
+    "heading": "Same problems. Very different support.",
+    "largeHeading": "In a large organisation",
+    "smallHeading": "In most small and medium businesses",
+    "pairs": [
+      {
+        "large": "Project managers on hand",
+        "small": "The owner does it all"
+      },
+      {
+        "large": "Process improvement teams",
+        "small": "Processes live in people’s heads"
+      },
+      {
+        "large": "Learning and development specialists",
+        "small": "Training happens when there’s time"
+      },
+      {
+        "large": "Systems implementation support",
+        "small": "New software never quite sticks"
+      },
+      {
+        "large": "Time and budget for change",
+        "small": "Change fits around the day job"
+      }
+    ],
+    "line": "Small businesses don’t lack ability. They lack access to the support that makes change easier. Enovate exists to close that gap."
+  },
+  "moments": {
+    "heading": "When to call us: the moment it tips",
+    "items": [
+      {
+        "quote": "We can’t use spreadsheets any more.",
+        "text": "The workaround that got you here has quietly become the thing slowing you down."
+      },
+      {
+        "quote": "We’ve bought all these systems and none of them talk.",
+        "text": "Your team types the same information three times and still can’t find it when it matters."
+      },
+      {
+        "quote": "We bought the system. Nobody really uses it.",
+        "text": "The money’s been spent, but the old way is still how the work really gets done."
+      },
+      {
+        "quote": "Only one person knows how it works.",
+        "text": "When they’re off, everything waits. If they leave, the knowledge leaves with them."
+      },
+      {
+        "quote": "We’re about to grow and this won’t hold.",
+        "text": "The opportunity is real. The foundations just need to catch up with your ambition."
+      },
+      {
+        "quote": "I’m the glue.",
+        "text": "You’re holding everything together, and it’s costing you the work you actually love."
+      }
+    ],
+    "suppliers": "Software suppliers hand you a login.",
+    "advisers": "Advisers hand you a report.",
+    "middle": "Almost no one does the part in between. That missing middle is where we work."
+  },
+  "hands": {
+    "heading": "Your business stays in your hands",
+    "text": "Every piece of work has a named **business lead** from your organisation: the person responsible and accountable for decisions and progress. We’re not here to make decisions for you. You know your people, your customers and your priorities better than anyone. We bring the expertise, the structure and the hands-on delivery; your business lead keeps the change pointed where your organisation needs it to go.",
+    "leadHeading": "Your business lead",
+    "lead": [
+      "Owns the decisions and signs off each stage",
+      "Keeps progress moving and the team informed",
+      "Becomes the owner of the result after handover"
+    ],
+    "enovateHeading": "Enovate",
+    "enovate": [
+      "Brings the expertise, options and recommendations",
+      "Designs, builds and documents the change with your team",
+      "Coaches your lead so they can carry it forward"
+    ],
+    "quote": "The best outcome isn’t that you need us forever. It’s that you don’t need us at all."
+  },
+  "pricing": {
+    "eyebrow": "How pricing works",
+    "heading": "Probably less than you think. Always agreed before we start.",
+    "text": "Senior, specialist expertise, priced for growing businesses. Everything is proportionate: a short piece of work costs a short amount, a bigger change costs more, and you know the figure before anything begins.",
+    "cards": [
+      {
+        "name": "Priced to the job, not the clock",
+        "description": "The price matches the size of the job. No padding and no minimum retainer."
+      },
+      {
+        "name": "Agreed first",
+        "description": "Scope, deliverables and price agreed in writing before we start."
+      },
+      {
+        "name": "Commission works too",
+        "description": "Growth Partner is paid on results: a share of the work we help you win, agreed with you."
+      }
+    ],
+    "ticks": [
+      "If the scope changes, we agree it in writing first",
+      "If we finish sooner, the price stays the same: you’re paying for the result",
+      "No long-term retainers: every piece of work has an agreed end date"
+    ]
+  },
+  "hire": {
+    "heading": "Do you need a new hire, or a new skill set?",
+    "text": "A senior operations or transformation hire costs far more than the salary in the first year: employer National Insurance, a workplace pension and a recruitment fee, before equipment, training and the months it takes to recruit. Once the change is done, the salary stays.",
+    "hireHeading": "Hiring in",
+    "hire": [
+      "A permanent cost, every year",
+      "Months to recruit and settle in",
+      "One person’s experience",
+      "Hard to scale up or down"
+    ],
+    "demandHeading": "Expertise on demand",
+    "demand": [
+      "Pay only for the work you need",
+      "Start in weeks, not months",
+      "Senior experience from day one",
+      "A clear end date, every time"
+    ],
+    "note": "Employer National Insurance can be reduced for eligible businesses through the Employment Allowance. Pension based on the minimum 3% employer contribution on qualifying earnings."
+  },
+  "left": {
+    "heading": "What you are left with",
+    "items": [
+      "Systems that talk to each other",
+      "Knowledge written down",
+      "A team that is confident",
+      "An owner with their time back",
+      "People back doing what they do best",
+      "The habit of improving on your own"
+    ]
+  },
+  "start": {
+    "heading": "How to start",
+    "steps": [
+      {
+        "name": "Book a free 20-minute call",
+        "description": ""
+      },
+      {
+        "name": "We suggest the right area and piece of work",
+        "description": ""
+      },
+      {
+        "name": "You receive a written scope",
+        "description": "Deliverables, your business lead, start and end dates and the price."
+      },
+      {
+        "name": "Agree and start",
+        "description": ""
+      }
+    ]
+  },
+  "cta": {
+    "heading": "The first step is a conversation.",
+    "text": "Book a free 20-minute call to talk through where you are and what you want to change. We’ll tell you what it would take and roughly what it would cost. No obligation."
+  }
+}

@@ -1,0 +1,40 @@
+/* Enovate brand tokens · v1.9 · December 2026
+   The only file on the site that holds colour values. */
+:root {
+  --enovate-teal: #0F4C5C;        /* Deep Care Teal: logo, headings, primary buttons, rules */
+  --enovate-violet: #7058F0;      /* Clinical Violet: accent, links, underlines, badges */
+  --enovate-violet-tint: #C9BEFF; /* Violet text on teal or midnight only */
+  --enovate-midnight: #0B3640;    /* Midnight Teal: footer, closing band, reversed logo */
+  --enovate-ink: #1E2E34;         /* Ink Slate: body text only */
+  --enovate-sage: #E6F6EF;        /* Sage Wash: warm panels, organic shapes */
+  --enovate-mist: #F0F7F9;        /* Ice Mist: alternate sections, tables */
+  --enovate-border: #D3E6EA;      /* Mineral Border: hairlines, card borders */
+  --enovate-white: #FFFFFF;
+
+  --enovate-font: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --enovate-h1: 700 56px/60px var(--enovate-font);
+  --enovate-h2: 700 32px/38px var(--enovate-font);
+  --enovate-h3: 700 20px/28px var(--enovate-font);
+  --enovate-body: 400 16px/26px var(--enovate-font);
+  --enovate-radius-card: 20px;
+  --enovate-radius-pill: 999px;
+
+  /* Mixed from the brand colours above */
+  --enovate-violet-wash: color-mix(in srgb, var(--enovate-violet-tint) 28%, var(--enovate-white)); /* light violet cards */
+  --enovate-on-dark: rgb(255 255 255 / 88%);      /* body text on teal and midnight */
+  --enovate-on-dark-line: rgb(255 255 255 / 20%); /* hairlines on teal and midnight */
+  --enovate-shadow: 0 10px 30px rgb(11 54 64 / 10%);
+}
+
+/* Organic shape motif: decorative, aria-hidden, always cropped off an edge */
+.shape        { position:absolute; pointer-events:none; border-radius:58% 42% 55% 45% / 46% 58% 42% 54%; transform:rotate(-14deg) scaleX(1.12); }
+.shape--small { border-radius:44% 56% 40% 60% / 58% 44% 56% 42%; transform:rotate(18deg) scaleY(.88); }
+.shape--sage  { background: var(--enovate-sage); }
+.shape--mist  { background: var(--enovate-mist); }
+.shape--white { background: rgb(255 255 255 / 60%); }
+.shape--violet{ background: rgb(112 88 240 / 90%); }
+.shape--glow  { background: rgb(201 190 255 / 35%); }
+
+/* Violet underline on one key word in a headline */
+.enovate-underline { position:relative; white-space:nowrap; }
+.enovate-underline::after { content:""; position:absolute; left:0; right:0; bottom:.02em; height:.12em; background:var(--enovate-violet); border-radius:.06em; }

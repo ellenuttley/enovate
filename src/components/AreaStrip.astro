@@ -1,0 +1,45 @@
+---
+import data from '../data/areas.json';
+
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+
+<nav class="strip" aria-label="Our three areas">
+  <ul>
+    {
+      data.areas.map((a, i) => (
+        <li class={`tab--${i + 1}`}>
+          <a href={`/${a.slug}/`} class={a.slug === current ? undefined : 'lift'} aria-current={a.slug === current ? 'page' : undefined}>
+            <span class="badge" aria-hidden="true">0{i + 1}</span>
+            <span>
+              <strong>{a.name}{a.trademark && '™'}</strong>
+              <span class="strip-short">{a.short}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  /* Hangs over the bottom edge of the hero; the next section makes room */
+  .strip { position: relative; margin-top: var(--space); margin-bottom: -48px; z-index: 1; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  @media (min-width: 900px) { ul { grid-template-columns: repeat(3, 1fr); gap: var(--gap); } }
+  a { display: flex; align-items: center; gap: 14px; height: 100%; padding: 20px; background: var(--enovate-white); border: 1px solid var(--enovate-border); border-radius: var(--radius); box-shadow: var(--shadow); text-decoration: none; }
+  .strip a, .strip a strong { color: var(--enovate-teal); }
+  .strip a:not([aria-current]):hover { border-color: var(--enovate-violet); }
+  .strip a:hover strong { text-decoration: underline; text-decoration-color: var(--enovate-violet); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  :global(.on-dark) .strip a:focus-visible { outline-color: var(--enovate-violet-tint); border-radius: var(--radius); }
+  strong { display: block; line-height: 1.35; }
+  .strip-short { display: block; margin-top: 2px; font-size: 0.9rem; line-height: 1.5; color: var(--enovate-ink); }
+  /* On an area page, its own tab takes the area's colour */
+  .strip a[aria-current] { color: var(--enovate-white); border-color: transparent; background: var(--enovate-teal); }
+  .strip .tab--1 a[aria-current] { background: var(--enovate-violet); }
+  .strip .tab--3 a[aria-current] { background: var(--enovate-midnight); }
+  .strip a[aria-current] strong, .strip a[aria-current] .strip-short { color: var(--enovate-white); }
+  .strip a[aria-current] .badge { background: var(--enovate-white); color: var(--enovate-teal); }
+  :global(.hero--strip + .section) { padding-top: calc(var(--section) + 48px); }
+</style>

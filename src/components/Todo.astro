@@ -1,0 +1,13 @@
+---
+// Shows the saved value. Until it is filled in at /admin/, previews show a marked TODO
+// and the live site shows the fallback slot (or nothing).
+import { showTodos } from '../lib';
+interface Props { value: string; label: string; email?: boolean }
+const { value, label, email = false } = Astro.props;
+---
+
+{
+  value
+    ? email ? <a href={`mailto:${value}`}>{value}</a> : value
+    : showTodos ? <span class="todo">TODO: {label}</span> : <slot name="fallback" />
+}

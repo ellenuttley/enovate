@@ -1,0 +1,27 @@
+---
+import shared from '../data/shared.json';
+interface Props { tone?: 'mist' | 'white'; heading?: string }
+const { start } = shared;
+const { tone = 'mist', heading = start.heading } = Astro.props;
+---
+
+<section class={`section section--${tone}`}>
+  <div class="container split">
+    <h2>{heading}</h2>
+    <ol>
+      {start.steps.map((s, i) => (
+        <li>
+          <span class="badge" aria-hidden="true">{i + 1}</span>
+          <div><h3>{s.name}</h3>{s.description && <p>{s.description}</p>}</div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  ol { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 18px; padding-block: 18px; border-top: 1px solid var(--enovate-border); }
+  li:first-child { border-top: 0; padding-top: 0; }
+  h3 { padding-top: 3px; }
+</style>

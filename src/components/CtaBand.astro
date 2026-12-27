@@ -1,29 +1,23 @@
 ---
-import site from '../data/site.json';
+import shared from '../data/shared.json';
 import BookButton from './BookButton.astro';
-
-interface Props { heading?: string; text?: string }
-const {
-  heading = 'Ready to make your business feel easier to run?',
-  text = `Book a discovery conversation and tell us what is getting in the way. ${site.locationDetail}`,
-} = Astro.props;
+const { cta } = shared;
 ---
 
-<section class="section section--dark cta-band">
-  <div class="container cta-inner">
-    <div>
-      <h2>{heading}</h2>
-      <p>{text}</p>
-    </div>
-    <div class="btn-row">
-      <BookButton variant="light" />
+<section class="section section--sage">
+  <div class="shapes" aria-hidden="true"><span class="shape shape--white"></span></div>
+  <div class="container">
+    <div class="section-head">
+      <h2>{cta.heading}</h2>
+      <p>{cta.text}</p>
+      <div class="btn-row"><BookButton /></div>
     </div>
   </div>
 </section>
 
 <style>
-  .cta-band { background: linear-gradient(135deg, var(--purple-700), var(--purple-900)); }
-  .cta-inner { display: grid; gap: 24px; align-items: center; }
-  @media (min-width: 860px) { .cta-inner { grid-template-columns: 1fr auto; gap: 48px; } }
-  .cta-inner p { margin: 0; max-width: 620px; }
+  /* Bottom-right corner, clear of the text and the button */
+  .shape { width: 360px; height: 300px; right: -140px; bottom: -170px; }
+  @media (max-width: 1279px) { .shape { width: 240px; height: 200px; right: -120px; bottom: -130px; } }
+  @media (max-width: 899px) { .shape { width: 170px; height: 150px; right: -90px; bottom: -90px; } }
 </style>

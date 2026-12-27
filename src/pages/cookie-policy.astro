@@ -1,0 +1,36 @@
+---
+import PolicyLayout from '../layouts/PolicyLayout.astro';
+import Todo from '../components/Todo.astro';
+import site from '../data/site.json';
+
+// From the cookie audit of 26 December 2026: visitors get no cookies, storage or third-party
+// scripts, so there is no banner. These three belong to the /admin/ editor only.
+// Re-run the audit and update this table before adding any script to the site.
+const cookies = [
+  ['nf_jwt', 'Netlify Identity', 'Keeps an Enovate editor signed in. A cookie.', 'Until the editor signs out or closes the browser', 'Essential'],
+  ['gotrue.user', 'Netlify Identity', 'Remembers which Enovate editor is signed in. Browser storage.', 'Until the editor signs out', 'Essential'],
+  ['decap-cms-user', 'Decap CMS (our website editor)', "Holds the editor’s sign-in while they update the site. Browser storage.", 'Until the editor signs out', 'Essential'],
+];
+---
+
+<PolicyLayout heading="Cookie policy" description="The cookies our website uses and how to control them.">
+  <p class="lead">Cookies are small files a website stores on your device. This page lists the ones our website uses and how to control them.</p>
+
+  <h2>The cookies we use</h2>
+  <p>We don’t set any cookies when you visit this website. The ones below are only stored when someone from Enovate signs in to edit the site.</p>
+  <div class="table table--wide" tabindex="0" role="region" aria-label="The cookies we use">
+    <table>
+      <thead><tr><th scope="col">Name</th><th scope="col">Set by</th><th scope="col">What it does</th><th scope="col">How long it lasts</th><th scope="col">Type</th></tr></thead>
+      <tbody>{cookies.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2>Essential cookies</h2>
+  <p>These make the website work, for example keeping the site secure. They can’t be switched off.</p>
+
+  <h2>How to control cookies</h2>
+  <p>You can block or delete cookies in your browser settings. Blocking essential cookies may stop parts of the site working.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about cookies: <Todo value={site.privacyEmail} label="privacy email" email><Fragment slot="fallback">use our <a href="/contact/">contact page</a></Fragment></Todo>. See also our <a href="/privacy-policy/">privacy policy</a>.</p>
+</PolicyLayout>

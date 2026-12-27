@@ -1,0 +1,35 @@
+---
+import shared from '../data/shared.json';
+const { hire } = shared;
+interface Props { tone?: 'mist' | 'sage' }
+const { tone = 'mist' } = Astro.props;
+---
+
+<section class={`section section--${tone}`}>
+  <div class="container">
+    <div class="section-head">
+      <h2>{hire.heading}</h2>
+      <p>{hire.text}</p>
+    </div>
+    <div class="grid grid--2 cards">
+      <div class="card">
+        <h3>{hire.hireHeading}</h3>
+        <ul>{hire.hire.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="card demand">
+        <h3>{hire.demandHeading}</h3>
+        <ul>{hire.demand.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
+    <p class="small">{hire.note}</p>
+  </div>
+</section>
+
+<style>
+  .cards { margin-block: var(--space); }
+  ul { list-style: none; padding: 0; margin: 12px 0 0; }
+  li { padding: 12px 0; border-top: 1px solid var(--enovate-border); }
+  .demand { background: var(--enovate-violet); border-color: transparent; color: var(--enovate-white); }
+  .demand h3 { color: var(--enovate-white); }
+  .demand li { border-color: var(--enovate-on-dark-line); font-weight: 600; }
+</style>

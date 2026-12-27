@@ -1,0 +1,38 @@
+---
+import shared from '../data/shared.json';
+const { gap } = shared;
+---
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>{gap.heading}</h2></div>
+    {/* Each line on the left faces the same need on the right */}
+    <div class="gap">
+      <div class="side side--large">
+        <h3>{gap.largeHeading}</h3>
+        <ul>{gap.pairs.map((p) => <li>{p.large}</li>)}</ul>
+      </div>
+      <div class="side side--small">
+        <h3>{gap.smallHeading}</h3>
+        <ul>{gap.pairs.map((p) => <li>{p.small}</li>)}</ul>
+      </div>
+    </div>
+    <p class="statement">{gap.line}</p>
+  </div>
+</section>
+
+<style>
+  /* Phones: two cards. Wider screens: one panel, the large organisation on the
+     left and the small business on the right, each line facing its pair. */
+  .gap { display: grid; gap: var(--gap); margin-bottom: var(--space); }
+  .side { padding: var(--pad) var(--pad) 12px; background: var(--enovate-white); border: 1px solid var(--enovate-border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .side--small { background: var(--enovate-violet-wash); border-color: transparent; }
+  ul { list-style: none; margin: 16px 0 0; padding: 0; }
+  li { padding: 14px 0; border-top: 1px solid var(--enovate-border); font-weight: 500; }
+  .side--small li { border-color: var(--enovate-violet-tint); }
+  @media (min-width: 760px) {
+    .gap { grid-template-columns: 1fr 1fr; grid-template-rows: auto repeat(5, auto); gap: 0; border: 1px solid var(--enovate-border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .side { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; border: 0; border-radius: 0; box-shadow: none; padding-inline: clamp(24px, 3vw, 40px); }
+    ul { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; }
+  }
+</style>

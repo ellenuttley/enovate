@@ -1,69 +1,55 @@
 {
-  "seoTitle": "How We Work | Enovate Advisory Solutions, South Yorkshire",
-  "seoDescription": "Diagnose, improve, implement, embed and hand over: how Enovate helps growing businesses make operational improvements that last.",
-  "heading": "How we work",
-  "intro": "Enovate brings structure without unnecessary bureaucracy, and practical delivery without losing sight of the wider business outcome.",
+  "seoTitle": "How we work and how pricing works | Enovate",
+  "seoDescription": "Five steps, a named business lead on your side, an agreed end date and a price agreed in writing before we start. No long-term retainers.",
+  "heading": "We do the missing middle, alongside your team.",
+  "headingAccent": "missing middle",
+  "stepsHeading": "Five steps",
   "steps": [
     {
       "name": "Diagnose",
-      "description": "We get to know how your business really works today, identifying operational friction, unclear responsibilities and where time is being lost."
+      "description": "We learn how the work really runs and what already works well."
     },
     {
-      "name": "Improve",
-      "description": "We design proportionate improvements: practical workflows, clear roles and the right level of control for the size of your business."
+      "name": "Design",
+      "description": "We shape practical improvements that fit your people and your tools."
     },
     {
       "name": "Implement",
-      "description": "We put workable systems and processes in place with you, rather than leaving you with a report and a list of recommendations to deliver alone."
+      "description": "We build them with your team: processes, procedures, trackers and tools."
     },
     {
       "name": "Embed",
-      "description": "Through a dedicated hypercare period, we support your people through the change with live troubleshooting and team coaching."
+      "description": "We work alongside you through go-live and a hypercare period, so it settles in."
     },
     {
       "name": "Hand over",
-      "description": "We transition the result into sustainable Business As Usual, with a handover pack, named owners and clear exit criteria."
-    }
-  ],
-  "principlesHeading": "What you can expect",
-  "principles": [
-    {
-      "name": "Defined outcomes",
-      "description": "We sell defined outcomes, deliverables and handovers, rather than presenting every service as an hourly task."
-    },
-    {
-      "name": "Your independence",
-      "description": "We build your team's capability and independence rather than creating unnecessary long-term dependency."
-    },
-    {
-      "name": "No jargon",
-      "description": "We keep things simple, avoid confusing jargon, and build practical systems that make running a business feel manageable again."
+      "description": "A handover pack, named owners and coaching, so the result belongs to the people who run it."
     }
   ],
   "faqs": [
     {
       "question": "Will you just give us a report?",
-      "answer": "No. Enovate combines structured advisory work with hands-on implementation, so you are not left with a report and a list of recommendations to deliver alone."
+      "answer": "No. You’ll get a plan, but we also build the change with your team and stay close through go-live."
     },
     {
-      "question": "How are projects priced?",
-      "answer": "Advisory work is delivered as fixed-scope projects and project sprints, with defined outcomes, deliverables and handovers. Each project is quoted individually. Ongoing support plans through Enovate Business Services start from £525 per month plus VAT."
+      "question": "How are you priced?",
+      "answer": "Every piece of work is priced to the job, in proportion to its size, and agreed in writing before we start. The first conversation is free, and we’ll tell you roughly what your work would cost."
     },
     {
-      "question": "What happens once a change has been implemented?",
-      "answer": "A dedicated hypercare period follows, with shoulder-to-shoulder live troubleshooting and team coaching. We then hand over with a handover pack, named owners and agreed exit criteria."
+      "question": "What happens once the change is in place?",
+      "answer": "We stay close through go-live and a hypercare period while it settles in. Then we hand over, with a handover pack and named owners."
     },
     {
       "question": "Will we end up relying on you long term?",
-      "answer": "We build ownership, training, documentation and exit criteria into every project, so your team can keep things running confidently after we step back."
+      "answer": "No. There are no long-term retainers, and every piece of work has an agreed end date. Your business lead becomes the owner of the result after handover."
     },
     {
       "question": "Where are you based?",
-      "answer": "We are based in South Yorkshire and do most of our work around Barnsley and Sheffield, but we are flexible and happy to travel wherever you are."
+      "answer": "We’re based in South Yorkshire and work across Barnsley, Sheffield, Rotherham, Doncaster and further afield."
     },
     {
       "question": "Who do you work with?",
-      "answer": "Growing SMEs, owner-led businesses, charities, regulated practices, field services and social enterprises, particularly in care and community, regulated professional services, field services and trades, and live experiences and events."
+      "answer": "Owner-led small and medium businesses that are growing, changing or stretched, particularly care and other hands-on, people-centred services. We also work with charities, regulated practices, trades and field services, and events."
     }
   ]
 }

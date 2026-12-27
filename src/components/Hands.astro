@@ -1,0 +1,39 @@
+---
+import shared from '../data/shared.json';
+import { rich } from '../lib';
+const { hands } = shared;
+---
+
+<section class="section section--sage">
+  <div class="shapes" aria-hidden="true"><span class="shape shape--white"></span></div>
+  <div class="container">
+    <div class="section-head">
+      <h2>{hands.heading}</h2>
+      <p set:html={rich(hands.text)} />
+    </div>
+    <div class="panels">
+      <div class="panel panel--lead on-dark">
+        <h3>{hands.leadHeading}</h3>
+        <ul class="ticks">{hands.lead.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="panel">
+        <h3>{hands.enovateHeading}</h3>
+        <ul class="ticks">{hands.enovate.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
+    <blockquote>{hands.quote}</blockquote>
+  </div>
+</section>
+
+<style>
+  .shape { width: 380px; height: 320px; right: -150px; bottom: -200px; }
+  @media (max-width: 1279px) { .shape { width: 260px; height: 220px; right: -110px; bottom: -120px; } }
+  @media (max-width: 899px) { .shape { display: none; } }
+  .panels { display: grid; gap: var(--gap); margin-block: var(--space); }
+  /* The client's side is the larger, stronger one: they own the result */
+  @media (min-width: 900px) { .panels { grid-template-columns: 6fr 5fr; } }
+  .panel { padding: var(--pad); background: var(--enovate-white); border: 1px solid var(--enovate-border); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .panel h3 { margin-bottom: 20px; }
+  .panel--lead { background: var(--enovate-teal); border-color: transparent; }
+  blockquote { margin: 0; font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; color: var(--enovate-teal); text-wrap: pretty; }
+</style>

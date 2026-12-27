@@ -1,0 +1,24 @@
+---
+import shared from '../data/shared.json';
+const { pricing } = shared;
+---
+
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">{pricing.eyebrow}</p>
+      <h2>{pricing.heading}</h2>
+      <p>{pricing.text}</p>
+    </div>
+    <div class="grid grid--3 cards">
+      {pricing.cards.map((c) => (
+        <article class="card"><h3>{c.name}</h3><p>{c.description}</p></article>
+      ))}
+    </div>
+    <ul class="ticks">{pricing.ticks.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .cards { margin-block: var(--space); }
+</style>

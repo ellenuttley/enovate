@@ -1,0 +1,28 @@
+{
+  "seoTitle": "Projects and Implementation | Enovate",
+  "seoDescription": "Change designed, built and embedded with your team, then handed over. Delivered in monthly project sprints with an agreed end date.",
+  "eyebrow": "Area 02",
+  "heading": "Projects and Implementation",
+  "headingAccent": "Implementation",
+  "lead": "Change designed, built and embedded with your team, then handed over so it lasts.",
+  "partsHeading": "From first look to handover",
+  "parts": [
+    {
+      "name": "Find what matters most.",
+      "description": "A focused review of how the work really runs, and a clear plan of the three to five changes that will make the biggest difference."
+    },
+    {
+      "name": "Projects, delivered in monthly sprints.",
+      "description": "We design, build and embed the change with your team. Each project runs in monthly sprints until the work is done: full implementation when you need us hands-on, or light touch when your team leads and we support."
+    },
+    {
+      "name": "Go-live and hypercare.",
+      "description": "We stay close while the change settles, then hand over with a handover pack and named owners."
+    },
+    {
+      "name": "Coaching for leaders while change settles.",
+      "description": "A confidential thinking partner for owners and managers leading change: test decisions, rehearse the hard conversation, leave with something decided."
+    }
+  ],
+  "line": "Every project has an agreed start date, an agreed end date and a price agreed in writing before we begin."
+}

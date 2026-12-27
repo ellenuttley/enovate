@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import AreaStrip from '../components/AreaStrip.astro';
+import CtaBand from '../components/CtaBand.astro';
+import page from '../data/enovate-many-minds.json';
+import { serviceSchema } from '../schema';
+const schema = [serviceSchema('Enovate Many Minds', page.seoDescription, Astro)];
+---
+
+<BaseLayout title={page.seoTitle} description={page.seoDescription} schema={schema}>
+  <PageHero
+    strip
+    eyebrow={page.eyebrow}
+    title={page.heading}
+    accent={page.headingAccent}
+    lead={page.lead}
+    crumbs={[{ label: 'What we do', href: '/services/' }, { label: 'Enovate Many Minds' }]}
+  >
+    <AreaStrip slot="strip" current="enovate-many-minds" />
+  </PageHero>
+
+  <section class="section section--mist">
+    <div class="container">
+      <p class="statement text">{page.text}</p>
+      <h2>{page.sessionsHeading}</h2>
+      <div class="grid grid--3 sessions">
+        {page.sessions.map((o) => <article class="card"><h3>{o.name}</h3><p>{o.description}</p></article>)}
+      </div>
+      <p><strong>{page.sessionsLine}</strong></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <h2>{page.leaveHeading}</h2>
+      <ul class="ticks">{page.leave.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="care-wrap">
+    <div class="container care on-dark">
+      <h2>{page.careHeading}</h2>
+      <p>{page.careText}</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .text { margin-bottom: var(--space); }
+  .sessions { margin-block: 28px 24px; }
+  .care-wrap { padding-bottom: var(--section); }
+  .care p { margin: 0; }
+  .care { display: grid; gap: 20px; background: var(--enovate-midnight); border-radius: var(--radius); padding: clamp(28px, 4vw, 56px); box-shadow: var(--shadow-raised); }
+</style>

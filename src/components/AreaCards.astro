@@ -1,0 +1,44 @@
+---
+import data from '../data/areas.json';
+interface Props { level?: 'h2' | 'h3' }
+const { level: H = 'h3' } = Astro.props;
+---
+
+<div class="grid grid--3 areas">
+  {
+    data.areas.map((a, i) => (
+      <article class={`area area--${i + 1} lift`}>
+        <header>
+          <span class="num" aria-hidden="true">0{i + 1}</span>
+          <H class="name"><a href={`/${a.slug}/`}>{a.name}{a.trademark && '™'}</a></H>
+        </header>
+        <div class="body">
+          <p class="line">{a.line}</p>
+          <ul class="ticks">{a.ticks.map((t) => <li>{t}</li>)}</ul>
+          <p class="good"><strong>Good for:</strong> {a.goodFor}</p>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  /* Each card takes two rows of the grid, so the headers and bodies line up across the row
+     even when one name wraps */
+  .area { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 0; border: 1px solid var(--enovate-border); border-radius: var(--radius); overflow: hidden; background: var(--enovate-white); box-shadow: var(--shadow); }
+  .area:has(a:focus-visible) { outline: 3px solid var(--enovate-violet); outline-offset: 3px; }
+  header { display: flex; align-items: center; gap: 18px; padding: var(--pad); color: var(--enovate-white); }
+  .area--1 header { background: var(--enovate-violet); }
+  .area--2 header { background: var(--enovate-teal); }
+  .area--3 header { background: var(--enovate-midnight); }
+  .num { flex: none; font-size: 2.5rem; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
+  .name { font-size: var(--text-h3); line-height: 1.25; }
+  .areas .name, .areas .name a { color: var(--enovate-white); text-decoration: none; }
+  .areas .area:hover .name a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .name a::after { content: ''; position: absolute; inset: 0; } /* whole card is the link */
+  .name a:focus-visible { outline: none; }
+  .body { display: flex; flex-direction: column; flex: 1; gap: 20px; padding: var(--pad); }
+  .body p { margin: 0; }
+  .line { font-weight: 600; color: var(--enovate-teal); }
+  .good { margin-top: auto !important; padding-top: 20px; border-top: 1px solid var(--enovate-border); font-size: 0.9375rem; }
+</style>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import AreaStrip from '../components/AreaStrip.astro';
+import CtaBand from '../components/CtaBand.astro';
+import page from '../data/projects-and-implementation.json';
+import { serviceSchema } from '../schema';
+const schema = [serviceSchema('Projects and Implementation', page.seoDescription, Astro)];
+---
+
+<BaseLayout title={page.seoTitle} description={page.seoDescription} schema={schema}>
+  <PageHero
+    strip
+    eyebrow={page.eyebrow}
+    title={page.heading}
+    accent={page.headingAccent}
+    lead={page.lead}
+    crumbs={[{ label: 'What we do', href: '/services/' }, { label: 'Projects and Implementation' }]}
+  >
+    <AreaStrip slot="strip" current="projects-and-implementation" />
+  </PageHero>
+
+  <section class="section section--mist">
+    <div class="container">
+      <div class="section-head"><h2>{page.partsHeading}</h2></div>
+      <ol class="parts">
+        {page.parts.map((p, i) => (
+          <li class="card">
+            <span class="badge" aria-hidden="true">{i + 1}</span>
+            <h3>{p.name}</h3>
+            <p>{p.description}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="statement">{page.line}</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .parts { list-style: none; margin: 0 0 var(--space); padding: 0; display: grid; gap: var(--gap); }
+  .badge { margin-bottom: 18px; }
+  /* Even two-column grid; an odd last card spans the full width */
+  @media (min-width: 760px) {
+    .parts { grid-template-columns: 1fr 1fr; }
+    li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+</style>
