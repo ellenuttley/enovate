@@ -15,21 +15,25 @@ const year = Math.max(2026, new Date().getFullYear());
         <img src="/brand/logos/logo5-reversed.svg" alt="Enovate Advisory Solutions and Business Services" width="172" height="42" loading="lazy" />
         <p class="footer-line">{site.line}</p>
         <p>{site.description}</p>
-        {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
-        {site.phone && <p><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></p>}
+        {(site.email || site.phone) && (
+          <p class="contact-links">
+            {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+            {site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}
+          </p>
+        )}
       </div>
 
-      <nav aria-label="What we do">
+      <nav class="f-what" aria-label="What we do">
         <h2>What we do</h2>
         <ul>{areas.areas.map((a) => <li><a href={`/${a.slug}/`}>{a.name}</a></li>)}</ul>
       </nav>
 
-      <nav aria-label="Sectors">
+      <nav class="f-sectors" aria-label="Sectors">
         <h2>Sectors</h2>
         <ul>{sectors.sectors.map((s) => <li><a href={`/sectors/${s.slug}/`}>{s.name}</a></li>)}</ul>
       </nav>
 
-      <nav aria-label="Company">
+      <nav class="f-company" aria-label="Company">
         <h2>Company</h2>
         <ul>
           <li><a href="/how-we-work/">How we work</a></li>
@@ -57,27 +61,34 @@ const year = Math.max(2026, new Date().getFullYear());
 </footer>
 
 <style>
-  .site-footer { position: relative; background: var(--enovate-midnight); padding-block: var(--section) 32px; font-size: 0.9375rem; }
+  .site-footer { position: relative; background: var(--enovate-midnight); padding-block: clamp(40px, 4vw, 56px) 28px; font-size: 0.9375rem; }
   .shape { width: 420px; height: 340px; right: -260px; bottom: -210px; }
   @media (max-width: 1399px) { .shape { display: none; } }
-  .footer-grid { display: grid; gap: 40px 32px; }
-  @media (min-width: 640px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.7fr 1.2fr 1.4fr 0.8fr; } }
-  .footer-brand img { height: 42px; width: auto; margin-bottom: 24px; }
-  .footer-brand p { max-width: 320px; }
-  .footer-line { font-size: 1.125rem; font-weight: 700; color: var(--enovate-white); }
+  /* Phones: brand on top, then "What we do" and "Company" side by side, then sectors */
+  .footer-grid { display: grid; gap: 28px 24px; grid-template-columns: 1fr 1fr; grid-template-areas: 'brand brand' 'what company' 'sectors sectors'; }
+  .footer-brand { grid-area: brand; }
+  .f-what { grid-area: what; }
+  .f-sectors { grid-area: sectors; }
+  .f-company { grid-area: company; }
+  @media (min-width: 640px) { .footer-grid { grid-template-areas: 'brand what' 'sectors company'; gap: 32px; } }
+  @media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.7fr 1.2fr 1.4fr 0.8fr; grid-template-areas: 'brand what sectors company'; } }
+  .footer-brand img { height: 42px; width: auto; margin-bottom: 16px; }
+  .footer-brand p { max-width: 320px; margin-bottom: 12px; }
+  .footer-brand p:last-child { margin-bottom: 0; }
+  .contact-links { display: grid; justify-items: start; gap: 6px; }
+  .footer-line { font-size: 1.125rem; line-height: 1.4; font-weight: 700; color: var(--enovate-white); }
   h2 { font-size: 0.9375rem; line-height: 1.5; letter-spacing: 0; margin-bottom: 10px; }
   .on-dark h2 { color: var(--enovate-violet-tint); }
   nav ul { list-style: none; padding: 0; margin: 0; }
   nav a { display: inline-block; padding: 5px 0; text-decoration: none; }
   .site-footer nav a { color: var(--enovate-white); }
   .site-footer nav a:hover { color: var(--enovate-violet-tint); text-decoration: underline; }
-  .promises { list-style: none; margin: 56px 0 0; padding: 22px 0; border-block: 1px solid var(--enovate-on-dark-line); display: grid; gap: 10px 24px; font-size: 1.0625rem; font-weight: 700; color: var(--enovate-white); }
+  .promises { list-style: none; margin: clamp(28px, 3vw, 40px) 0 0; padding: 16px 0; border-block: 1px solid var(--enovate-on-dark-line); display: grid; gap: 10px 24px; font-size: 1.0625rem; font-weight: 700; color: var(--enovate-white); }
   @media (min-width: 760px) {
     .promises { grid-template-columns: repeat(3, 1fr); }
     .promises li:nth-child(2) { text-align: center; }
     .promises li:nth-child(3) { text-align: right; }
   }
-  .footer-bottom { margin-top: 24px; font-size: 0.875rem; }
+  .footer-bottom { margin-top: 20px; font-size: 0.875rem; }
   .footer-bottom p { margin: 0 0 4px; }
 </style>

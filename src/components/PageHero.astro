@@ -77,14 +77,25 @@ const dark = tone === 'teal';
     .hero .hero-shape { width: 300px; height: 280px; top: -90px; right: -130px; }
     .hero-shape-small { display: none; }
   }
+  /* Tablets and phones: a smaller shape tucked into the top corner, so the
+     text starts at the normal section spacing instead of below the shape */
   @media (max-width: 899px) {
-    /* The shape keeps its own space above the text */
-    .hero { padding-top: 116px; }
-    .hero--mist { padding-top: 40px; }
-    .hero .hero-shape { width: 190px; height: 170px; top: -84px; right: -50px; }
-    .breadcrumbs { position: absolute; top: -84px; left: 0; right: 150px; }
-    .hero--mist .breadcrumbs { position: static; }
+    .hero .hero-shape { width: 200px; height: 170px; top: -104px; right: -76px; }
+    .breadcrumbs { padding-right: 120px; }
+    .hero--mist .breadcrumbs { padding-right: 0; }
     .hero:not(.hero--mist) .breadcrumbs li:nth-child(n + 3) { display: none; } /* the headline already says it */
+  }
+  @media (max-width: 599px) {
+    .hero .hero-shape { width: 110px; height: 94px; top: -62px; right: -44px; } /* ends above the text */
+    .breadcrumbs { padding-right: 64px; }
+  }
+  /* With no breadcrumbs, the first line of text steps around the corner shape */
+  @media (max-width: 899px) {
+    .hero:not(.hero--mist) .container > .hero-copy:first-child { display: flow-root; }
+    .hero:not(.hero--mist) .container > .hero-copy:first-child::before { content: ''; float: right; width: 120px; height: 32px; }
+  }
+  @media (max-width: 599px) {
+    .hero:not(.hero--mist) .container > .hero-copy:first-child::before { content: none; }
   }
 
   .breadcrumbs { font-size: 0.875rem; margin-bottom: 28px; }
