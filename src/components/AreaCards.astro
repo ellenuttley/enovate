@@ -24,6 +24,7 @@ const { level: H = 'h3' } = Astro.props;
 
 <style>
   .area { position: relative; display: flex; flex-direction: column; border: 1px solid var(--enovate-border); border-radius: 20px; overflow: hidden; background: var(--enovate-white); }
+  .area:hover { border-color: var(--enovate-violet); }
   .area:has(a:focus-visible) { outline: 3px solid var(--enovate-violet); outline-offset: 3px; }
   header { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 172px; padding: 24px 28px; color: var(--enovate-white); }
   .area--1 header { background: var(--enovate-violet); }

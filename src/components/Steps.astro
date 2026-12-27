@@ -1,9 +1,10 @@
 ---
 import how from '../data/how-we-work.json';
 
-// The five steps follow the shape of the line in the logo: up, a small dip,
+// The badges follow the shape of the line in the logo: up, a small dip,
 // then up again, turning violet at the point the work becomes the client's.
-const drop = [152, 76, 108, 40, 0];
+// The text under them sits on one straight line.
+const drop = [64, 32, 44, 14, 0];
 const max = drop[0];
 const point = (i: number) => `${i * 20},${(drop[i] / max) * 100}`;
 ---
@@ -45,9 +46,9 @@ const point = (i: number) => `${i * 20},${(drop[i] / max) * 100}`;
   li:last-child { padding-bottom: 0; }
   h3 { margin-bottom: 4px; }
   @media (min-width: 900px) {
-    svg { display: block; position: absolute; left: 23px; top: 23px; width: 100%; height: 152px; overflow: visible; }
+    svg { display: block; position: absolute; left: 23px; top: 23px; width: 100%; height: 64px; overflow: visible; }
     ol { display: grid; grid-template-columns: repeat(5, 1fr); }
-    li { padding: calc(var(--drop) + 68px) 28px 0 0; }
+    li { padding: 140px 28px 0 0; }
     li .badge { top: var(--drop); width: 46px; height: 46px; font-size: 1.125rem; }
     li:not(:last-child)::before { display: none; }
   }

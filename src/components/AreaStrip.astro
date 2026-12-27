@@ -30,6 +30,7 @@ const { current } = Astro.props;
   @media (min-width: 900px) { ul { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
   a { display: flex; gap: 14px; height: 100%; padding: 20px; background: var(--enovate-white); border: 1px solid var(--enovate-border); border-radius: var(--radius); box-shadow: var(--enovate-shadow); text-decoration: none; }
   .strip a, .strip a strong { color: var(--enovate-teal); }
+  .strip a:not([aria-current]):hover { border-color: var(--enovate-violet); }
   .strip a:hover strong { text-decoration: underline; text-decoration-color: var(--enovate-violet); text-decoration-thickness: 2px; text-underline-offset: 4px; }
   :global(.on-dark) .strip a:focus-visible { outline-color: var(--enovate-violet-tint); border-radius: var(--radius); }
   strong { display: block; line-height: 1.35; }

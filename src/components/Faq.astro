@@ -24,6 +24,7 @@ const { faqs, heading = 'Frequently asked questions' } = Astro.props;
   details { border-top: 1px solid var(--enovate-border); }
   summary { cursor: pointer; list-style: none; position: relative; padding: 18px 44px 18px 0; font-weight: 700; color: var(--enovate-teal); }
   summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--enovate-violet); }
   summary::before, summary::after { content: ''; position: absolute; right: 6px; top: 50%; width: 16px; height: 2.5px; border-radius: 2px; background: var(--enovate-violet); }
   summary::after { transform: rotate(90deg); }
   details[open] summary::after { display: none; }

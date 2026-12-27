@@ -51,6 +51,10 @@ a:hover { color: var(--enovate-teal); }
 .section--mist { background: var(--enovate-mist); }
 .section--sage { background: var(--enovate-sage); }
 .section--midnight { background: var(--enovate-midnight); }
+/* Two white bands in a row read as one: drop the second band's top padding,
+   so the gap stays one section's worth (about 96px) instead of doubling. */
+:is(.hero--white:not(.hero--strip), .section:not(.section--mist, .section--sage, .section--midnight))
+  + .section:not(.section--mist, .section--sage, .section--midnight) { padding-top: 0; }
 .section-head { max-width: 720px; margin-bottom: clamp(28px, 4vw, 48px); }
 .section-head p { margin-top: 16px; }
 .on-dark { color: var(--enovate-on-dark); }
@@ -93,7 +97,11 @@ a:hover { color: var(--enovate-teal); }
   font: 700 0.9375rem/1.2 var(--enovate-font);
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition-property: background, color, border-color, transform; }
+  .btn:active { transform: translateY(1px); }
 }
 .btn:focus-visible { border-radius: var(--enovate-radius-pill); }
 .btn--primary { background: var(--enovate-teal); color: var(--enovate-white); }
@@ -134,6 +142,18 @@ a:hover { color: var(--enovate-teal); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip-link { position: absolute; left: 12px; top: -80px; background: var(--enovate-teal); color: var(--enovate-white); padding: 10px 16px; border-radius: 8px; z-index: 100; }
 .skip-link:focus { top: 12px; color: var(--enovate-white); }
+
+/* On small phones a long underlined phrase (such as "Enovate Many Minds") is
+   wider than the screen, so it wraps and the underline follows each line. */
+@media (max-width: 479px) {
+  .enovate-underline {
+    white-space: normal;
+    background: linear-gradient(var(--enovate-violet), var(--enovate-violet)) 0 calc(100% - 0.02em) / 100% 0.12em no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .enovate-underline::after { content: none; }
+}
 
 /* Long email addresses wrap on narrow phones instead of pushing the page sideways. */
 a[href^="mailto:"] { overflow-wrap: anywhere; }
