@@ -3,10 +3,10 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import trademark from './integrations/trademark.mjs';
 
-// The live domain, used for canonical links, the sitemap and share images.
-// A SITE_URL environment variable in Netlify overrides it, so delete that variable
-// or set it to this same address.
-const site = process.env.SITE_URL || 'https://www.enovateadvisorysolutions.com';
+// The site's address, used for canonical links, the sitemap and share images.
+// On Netlify, URL is the project's primary domain (set under Domain management),
+// so this follows it automatically. The fallback is for local builds.
+const site = process.env.SITE_URL || process.env.URL || 'https://enovateadvisorysolutions.com';
 
 export default defineConfig({
   site,

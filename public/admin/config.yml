@@ -11,8 +11,8 @@ backend:
 # Uncomment to test the editor locally with `npx decap-server`
 # local_backend: true
 
-site_url: https://www.enovateadvisorysolutions.com
-display_url: https://www.enovateadvisorysolutions.com
+site_url: https://enovateadvisorysolutions.com
+display_url: https://enovateadvisorysolutions.com
 logo_url: /brand/logos/logo5-compact.svg
 locale: en
 

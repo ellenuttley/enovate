@@ -46,7 +46,7 @@ To try the admin panel locally, uncomment `local_backend: true` in `public/admin
 
 ## Domain
 
-The live domain is `https://www.enovateadvisorysolutions.com`, set in `astro.config.mjs` and in `site_url` and `display_url` in `public/admin/config.yml`. A `SITE_URL` environment variable in Netlify overrides it, so leave that unset or set it to the same address.
+The live domain is `https://enovateadvisorysolutions.com`, the primary domain in Netlify (`www.` redirects to it). Canonical links and the sitemap follow Netlify's primary domain automatically. If that ever changes, also update `site_url` and `display_url` in `public/admin/config.yml`.
 
 Business details that aren't filled in yet (registered office, ICO number, privacy email) show as a TODO on deploy previews and local builds, and are left out of the live site.
 

@@ -45,15 +45,15 @@ Spam protection is already built in (a hidden "honeypot" field). If spam becomes
 
 ## Part 4: Connect Emily's domain (once she has bought it)
 
-The live domain is `www.enovateadvisorysolutions.com`, registered with IONOS.
+The live domain is `enovateadvisorysolutions.com`, registered with IONOS. It is the primary domain in Netlify, and `www.enovateadvisorysolutions.com` redirects to it.
 
-1. Go to **Domain management → Add a domain** and enter `www.enovateadvisorysolutions.com`.
+1. Go to **Domain management → Add a domain** and enter `enovateadvisorysolutions.com`.
 2. Netlify offers two options:
    - **Use Netlify DNS (simplest):** Netlify gives you four nameserver addresses. Log in to wherever the domain was bought (for example 123 Reg, GoDaddy or Namecheap) and replace the nameservers with Netlify's.
    - **Keep DNS at the registrar:** add the records Netlify shows you (usually an `A` record for the root domain and a `CNAME` for `www`).
 3. Set the main domain as **primary** so `www.` redirects to it, or the other way round.
 4. **HTTPS:** under **Domain management → HTTPS**, Netlify issues a free Let's Encrypt certificate automatically once the DNS is working. It renews itself. This can take from a few minutes up to 24 hours after the DNS change.
-5. The site's code already uses `https://www.enovateadvisorysolutions.com` for the sitemap and links. If a `SITE_URL` environment variable exists under **Project configuration → Environment variables**, delete it or set it to that same address, then redeploy.
+5. Nothing else to set: the sitemap and links follow Netlify's primary domain automatically.
 6. In the repo, update `site_url` and `display_url` in `public/admin/config.yml` to the new domain.
 
 If Emily buys the extra domains from the overview (`.com` and the Business Services ones), add each as a **domain alias** in Netlify so they all redirect to the main site.
@@ -64,7 +64,7 @@ Netlify hosts websites, not mailboxes. Emily's mailbox is with IONOS (IONOS Mail
 
 ## Part 5: Get found on Google (after launch)
 
-1. **Google Search Console:** go to [search.google.com/search-console](https://search.google.com/search-console), add the domain, and verify it. With Netlify DNS, add the TXT record Google gives you under **Domain management → DNS settings**. Then submit `https://www.enovateadvisorysolutions.com/sitemap-index.xml` under **Sitemaps**.
+1. **Google Search Console:** go to [search.google.com/search-console](https://search.google.com/search-console), add the domain, and verify it. With Netlify DNS, add the TXT record Google gives you under **Domain management → DNS settings**. Then submit `https://enovateadvisorysolutions.com/sitemap-index.xml` under **Sitemaps**.
 2. **Google Business Profile:** create one at [google.com/business](https://www.google.com/business). Choose **I deliver goods and services to my customers**, hide the address, and set the service areas to Barnsley, Sheffield, Rotherham, Doncaster and South Yorkshire. This is the biggest single boost for local searches.
 3. **Bing Webmaster Tools:** you can import the site straight from Search Console.
 4. **Testimonials:** ask early clients to leave Google reviews as well as testimonials for the site.
