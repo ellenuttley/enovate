@@ -3,10 +3,10 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import trademark from './integrations/trademark.mjs';
 
-// Change SITE_URL in Netlify (Site configuration > Environment variables)
-// once Emily's domain is live. It is used for canonical links and the sitemap.
-// TODO: confirm which domain is live (enovateadvisory.co.uk or the Netlify address).
-const site = process.env.SITE_URL || process.env.URL || 'https://enovateadvisory.co.uk';
+// The live domain, used for canonical links, the sitemap and share images.
+// A SITE_URL environment variable in Netlify overrides it, so delete that variable
+// or set it to this same address.
+const site = process.env.SITE_URL || 'https://www.enovateadvisorysolutions.com';
 
 export default defineConfig({
   site,

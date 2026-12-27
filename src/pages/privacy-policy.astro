@@ -1,6 +1,7 @@
 ---
 import PolicyLayout from '../layouts/PolicyLayout.astro';
 import Todo from '../components/Todo.astro';
+import { showTodos } from '../lib';
 import site from '../data/site.json';
 
 const purposes = [
@@ -23,7 +24,7 @@ const retention = [
   <p class="lead">This policy explains what personal information Enovate collects, why, how long we keep it, who we share it with and your rights. We keep it short and plain. If anything is unclear, contact us using the details below.</p>
 
   <h2>Who we are</h2>
-  <p>{site.legalName} is the controller of your personal information. Company number {site.companyNumber}, registered in England and Wales. Registered office: <Todo value={site.registeredOffice} label="registered office address" />. ICO registration number: <Todo value={site.icoNumber} label="ICO registration number" />. Contact: <Todo value={site.privacyEmail} label="privacy email" />. Enovate Business Services and Enovate Many Minds™ are services of {site.legalName}.</p>
+  <p>{site.legalName} is the controller of your personal information. Company number {site.companyNumber}, registered in England and Wales. {(site.registeredOffice || showTodos) && <>Registered office: <Todo value={site.registeredOffice} label="registered office address" />. </>}{(site.icoNumber || showTodos) && <>ICO registration number: <Todo value={site.icoNumber} label="ICO registration number" />. </>}{(site.privacyEmail || showTodos) && <>Contact: <Todo value={site.privacyEmail} label="privacy email" email />. </>}Enovate Business Services and Enovate Many Minds™ are services of {site.legalName}.</p>
 
   <h2>What we collect</h2>
   <ul>
@@ -49,7 +50,7 @@ const retention = [
     <li>HubSpot (contact and client records)</li>
     <li>Xero (accounts and invoicing)</li>
     <li>Our accountant (bookkeeping and tax filings)</li>
-    <li><Todo value={site.emailProvider} label="email provider" /> (email)</li>
+    {(site.emailProvider || showTodos) && <li><Todo value={site.emailProvider} label="email provider" /> (email)</li>}
     {site.bookingTool && <li>{site.bookingTool} (call bookings)</li>}
   </ul>
   <p>Some of these suppliers may store information outside the UK. Where they do, they use legal safeguards approved under UK law, such as the UK International Data Transfer Agreement or the UK Extension to the EU–US Data Privacy Framework. We will share information if the law requires it. We never share it for anyone else’s marketing.</p>
@@ -63,10 +64,10 @@ const retention = [
   </div>
 
   <h2>Your rights</h2>
-  <p>You have the right to: ask for a copy of your information; ask us to correct it; ask us to delete it; ask us to limit or stop using it; object to how we use it; withdraw consent at any time (where we rely on consent); and ask for your information in a format you can take elsewhere. We will reply within one month. There is no charge. To use any of these rights, email <Todo value={site.privacyEmail} label="privacy email" />.</p>
+  <p>You have the right to: ask for a copy of your information; ask us to correct it; ask us to delete it; ask us to limit or stop using it; object to how we use it; withdraw consent at any time (where we rely on consent); and ask for your information in a format you can take elsewhere. We will reply within one month. There is no charge. To use any of these rights, {site.privacyEmail || showTodos ? 'email ' : ''}<Todo value={site.privacyEmail} label="privacy email" email><Fragment slot="fallback">contact us through our <a href="/contact/">contact page</a></Fragment></Todo>.</p>
 
   <h2>Complaints</h2>
-  <p>If you’re unhappy with how we’ve handled your information, tell us first at <Todo value={site.privacyEmail} label="privacy email" />. We will acknowledge your complaint within 30 days and tell you the outcome without undue delay. You can also complain to the Information Commissioner’s Office (ICO): <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>, 0303 123 1113.</p>
+  <p>If you’re unhappy with how we’ve handled your information, tell us first {site.privacyEmail || showTodos ? 'at ' : ''}<Todo value={site.privacyEmail} label="privacy email" email><Fragment slot="fallback">through our <a href="/contact/">contact page</a></Fragment></Todo>. We will acknowledge your complaint within 30 days and tell you the outcome without undue delay. You can also complain to the Information Commissioner’s Office (ICO): <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>, 0303 123 1113.</p>
 
   <h2>Changes to this policy</h2>
   <p>We will update this page if anything changes. The date at the top shows when it was last updated.</p>

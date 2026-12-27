@@ -11,9 +11,8 @@ backend:
 # Uncomment to test the editor locally with `npx decap-server`
 # local_backend: true
 
-# TODO: confirm which domain is live, then update both lines below if it isn't this one.
-site_url: https://enovateadvisory.co.uk
-display_url: https://enovateadvisory.co.uk
+site_url: https://www.enovateadvisorysolutions.com
+display_url: https://www.enovateadvisorysolutions.com
 logo_url: /brand/logos/logo5-compact.svg
 locale: en
 
@@ -39,25 +38,31 @@ collections:
           - name: companyNumber
             label: Company number
             widget: string
+          - name: vatNumber
+            label: VAT number
+            widget: string
+            required: false
+            hint: Leave empty until the company is VAT registered. Once added, it shows in the footer.
           - name: registeredOffice
             label: Registered office address
             widget: text
             required: false
-            hint: Required by law on a limited company website. Shows as a TODO until filled in.
+            hint: Required by law on a limited company website, so please fill this in. Shown in the footer and privacy policy once added.
           - name: icoNumber
             label: ICO registration number
             widget: string
             required: false
-            hint: Shows as a TODO on the privacy policy until filled in.
+            hint: Shown on the privacy policy once added.
           - name: privacyEmail
             label: Privacy contact email
             widget: string
             required: false
-            hint: Shows as a TODO on the privacy and cookie policies until filled in.
+            hint: Shown on the privacy and cookie policies once added. Until then they point people to the contact page.
           - name: emailProvider
             label: Email provider name (privacy policy)
             widget: string
             required: false
+            hint: The company that hosts the business mailbox, e.g. IONOS.
           - name: bookingTool
             label: Booking tool name (privacy policy)
             widget: string
@@ -66,6 +71,7 @@ collections:
           - name: policiesUpdated
             label: Privacy and cookie policy "last updated" date
             widget: string
+            hint: Change this whenever the policies or the details above change, e.g. 3 January 2027.
           - name: email
             label: Contact email (shown on the site)
             widget: string

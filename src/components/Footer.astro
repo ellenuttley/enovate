@@ -3,8 +3,8 @@ import site from '../data/site.json';
 import areas from '../data/areas.json';
 import sectors from '../data/sectors.json';
 import Todo from './Todo.astro';
+import { showTodos } from '../lib';
 const year = Math.max(2026, new Date().getFullYear());
-// TODO: add the company's tax registration number here once it has one.
 ---
 
 <footer class="site-footer on-dark">
@@ -47,7 +47,11 @@ const year = Math.max(2026, new Date().getFullYear());
     <div class="footer-bottom">
       <p>&copy; {year} Enovate Advisory Solutions. Enovate Business Services is a service of Enovate Advisory Solutions.</p>
       <p>Serving Barnsley, Sheffield, Rotherham, Doncaster and further afield.</p>
-      <p>Company number {site.companyNumber}, registered in England and Wales. Registered office: <Todo value={site.registeredOffice} label="registered office address" /></p>
+      <p>
+        Company number {site.companyNumber}, registered in England and Wales.
+        {(site.registeredOffice || showTodos) && <>{' '}Registered office: <Todo value={site.registeredOffice} label="registered office address" />.</>}
+        {site.vatNumber && <>{' '}VAT number {site.vatNumber}.</>}
+      </p>
     </div>
   </div>
 </footer>

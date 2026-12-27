@@ -32,5 +32,5 @@ const cookies = [
   <p>You can block or delete cookies in your browser settings. Blocking essential cookies may stop parts of the site working.</p>
 
   <h2>Contact</h2>
-  <p>Questions about cookies: <Todo value={site.privacyEmail} label="privacy email" />. See also our <a href="/privacy-policy/">privacy policy</a>.</p>
+  <p>Questions about cookies: <Todo value={site.privacyEmail} label="privacy email" email><Fragment slot="fallback">use our <a href="/contact/">contact page</a></Fragment></Todo>. See also our <a href="/privacy-policy/">privacy policy</a>.</p>
 </PolicyLayout>
