@@ -67,7 +67,7 @@ collections:
             label: Booking tool name (privacy policy)
             widget: string
             required: false
-            hint: Only needed if you add a booking link below.
+            hint: Only needed if you add a booking link below, e.g. Google Calendar.
           - name: policiesUpdated
             label: Privacy and cookie policy "last updated" date
             widget: string
@@ -81,7 +81,7 @@ collections:
             widget: string
             required: false
           - name: bookingUrl
-            label: Booking link (e.g. Calendly)
+            label: Booking link (your Google Calendar booking page)
             widget: string
             required: false
             hint: Leave empty and the "Book a free call" buttons go to the contact form instead.
@@ -281,7 +281,7 @@ collections:
           - name: text
             label: Text
             widget: text
-            hint: Put **two stars** around words to make them bold.
+            hint: To make words bold, type two stars on each side, like `**this**`.
           - name: leadHeading
             label: Business lead heading
             widget: string
@@ -516,7 +516,7 @@ collections:
         - name: lead
           label: Lead
           widget: text
-          hint: Put **two stars** around words to make them bold.
+          hint: To make words bold, type two stars on each side, like `**this**`.
         - name: text
           label: Text
           widget: text
@@ -865,7 +865,7 @@ collections:
         - name: letter
           label: Founder letter
           widget: text
-          hint: Leave a blank line between paragraphs. Put **two stars** around words to make them bold.
+          hint: Leave a blank line between paragraphs. To make words bold, type two stars on each side, like `**this**`.
         - name: signName
           label: Signed by
           widget: string
