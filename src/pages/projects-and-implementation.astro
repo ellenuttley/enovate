@@ -40,11 +40,11 @@ const schema = [serviceSchema('Projects and Implementation', page.seoDescription
 </BaseLayout>
 
 <style>
-  .parts { list-style: none; margin: 0 0 44px; padding: 0; display: grid; gap: 20px; }
+  .parts { list-style: none; margin: 0 0 var(--space); padding: 0; display: grid; gap: var(--gap); }
   .badge { margin-bottom: 18px; }
   /* The project itself is the big piece; the review leads in, handover and coaching follow */
   @media (min-width: 900px) {
-    .parts { grid-template-columns: repeat(12, 1fr); gap: 24px; }
+    .parts { grid-template-columns: repeat(12, 1fr); }
     /* Rows alternate narrow-wide, wide-narrow, so any number of cards fits */
     li:nth-child(4n + 1), li:nth-child(4n) { grid-column: span 5; }
     li:nth-child(4n + 2), li:nth-child(4n + 3) { grid-column: span 7; }

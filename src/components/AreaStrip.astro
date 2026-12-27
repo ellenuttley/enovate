@@ -10,7 +10,7 @@ const { current } = Astro.props;
     {
       data.areas.map((a, i) => (
         <li class={`tab--${i + 1}`}>
-          <a href={`/${a.slug}/`} aria-current={a.slug === current ? 'page' : undefined}>
+          <a href={`/${a.slug}/`} class={a.slug === current ? undefined : 'lift'} aria-current={a.slug === current ? 'page' : undefined}>
             <span class="badge" aria-hidden="true">0{i + 1}</span>
             <span>
               <strong>{a.name}{a.trademark && '™'}</strong>
@@ -25,10 +25,10 @@ const { current } = Astro.props;
 
 <style>
   /* Hangs over the bottom edge of the hero; the next section makes room */
-  .strip { position: relative; margin-top: clamp(40px, 6vw, 72px); margin-bottom: -48px; z-index: 1; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  @media (min-width: 900px) { ul { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
-  a { display: flex; gap: 14px; height: 100%; padding: 20px; background: var(--enovate-white); border: 1px solid var(--enovate-border); border-radius: var(--radius); box-shadow: var(--enovate-shadow); text-decoration: none; }
+  .strip { position: relative; margin-top: var(--space); margin-bottom: -48px; z-index: 1; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  @media (min-width: 900px) { ul { grid-template-columns: repeat(3, 1fr); gap: var(--gap); } }
+  a { display: flex; gap: 14px; height: 100%; padding: 20px; background: var(--enovate-white); border: 1px solid var(--enovate-border); border-radius: var(--radius); box-shadow: var(--shadow); text-decoration: none; }
   .strip a, .strip a strong { color: var(--enovate-teal); }
   .strip a:not([aria-current]):hover { border-color: var(--enovate-violet); }
   .strip a:hover strong { text-decoration: underline; text-decoration-color: var(--enovate-violet); text-decoration-thickness: 2px; text-underline-offset: 4px; }

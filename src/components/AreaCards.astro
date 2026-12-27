@@ -7,7 +7,7 @@ const { level: H = 'h3' } = Astro.props;
 <div class="grid grid--3 areas">
   {
     data.areas.map((a, i) => (
-      <article class={`area area--${i + 1}`}>
+      <article class={`area area--${i + 1} lift`}>
         <header>
           <span class="num" aria-hidden="true">0{i + 1}</span>
           <H class="name"><a href={`/${a.slug}/`}>{a.name}{a.trademark && '™'}</a></H>
@@ -23,10 +23,9 @@ const { level: H = 'h3' } = Astro.props;
 </div>
 
 <style>
-  .area { position: relative; display: flex; flex-direction: column; border: 1px solid var(--enovate-border); border-radius: 20px; overflow: hidden; background: var(--enovate-white); }
-  .area:hover { border-color: var(--enovate-violet); }
+  .area { position: relative; display: flex; flex-direction: column; border: 1px solid var(--enovate-border); border-radius: var(--radius); overflow: hidden; background: var(--enovate-white); box-shadow: var(--shadow); }
   .area:has(a:focus-visible) { outline: 3px solid var(--enovate-violet); outline-offset: 3px; }
-  header { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 172px; padding: 24px 28px; color: var(--enovate-white); }
+  header { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 172px; padding: var(--pad); color: var(--enovate-white); }
   .area--1 header { background: var(--enovate-violet); }
   .area--2 header { background: var(--enovate-teal); }
   .area--3 header { background: var(--enovate-midnight); }
@@ -36,7 +35,7 @@ const { level: H = 'h3' } = Astro.props;
   .areas .area:hover .name a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
   .name a::after { content: ''; position: absolute; inset: 0; } /* whole card is the link */
   .name a:focus-visible { outline: none; }
-  .body { display: flex; flex-direction: column; flex: 1; gap: 22px; padding: 28px; }
+  .body { display: flex; flex-direction: column; flex: 1; gap: 20px; padding: var(--pad); }
   .body p { margin: 0; }
   .line { font-weight: 600; color: var(--enovate-teal); }
   .good { margin-top: auto !important; padding-top: 20px; border-top: 1px solid var(--enovate-border); font-size: 0.9375rem; }

@@ -14,7 +14,7 @@ const { left } = shared;
 
 <style>
   /* Heading on top and the list in even columns underneath, so neither sits beside empty space */
-  .left { margin-top: clamp(28px, 4vw, 44px); gap: 18px 40px; font-size: var(--text-lead); font-weight: 500; line-height: 1.45; }
+  .left { margin-top: var(--space); gap: 18px 40px; font-size: var(--text-lead); font-weight: 500; line-height: 1.45; }
   @media (min-width: 640px) { .left { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1000px) { .left { grid-template-columns: repeat(3, 1fr); } }
 </style>
