@@ -6,9 +6,9 @@ const { cta } = shared;
 
 <section class="section section--sage">
   <div class="shapes" aria-hidden="true"><span class="shape shape--white"></span></div>
-  <div class="container split">
-    <h2>{cta.heading}</h2>
-    <div class="copy">
+  <div class="container">
+    <div class="section-head">
+      <h2>{cta.heading}</h2>
       <p>{cta.text}</p>
       <div class="btn-row"><BookButton /></div>
     </div>
@@ -16,8 +16,6 @@ const { cta } = shared;
 </section>
 
 <style>
-  .copy { max-width: 560px; }
-  @media (min-width: 900px) { .copy { padding-top: 8px; } .copy .btn-row { margin-top: 24px; } }
   /* Bottom-right corner, clear of the text and the button */
   .shape { width: 360px; height: 300px; right: -140px; bottom: -170px; }
   @media (max-width: 1279px) { .shape { width: 240px; height: 200px; right: -120px; bottom: -130px; } }
