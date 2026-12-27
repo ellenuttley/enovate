@@ -72,7 +72,11 @@ const year = Math.max(2026, new Date().getFullYear());
   .f-company { grid-area: company; }
   @media (min-width: 640px) { .footer-grid { grid-template-areas: 'brand what' 'sectors company'; gap: 32px; } }
   @media (min-width: 1000px) { .footer-grid { grid-template-columns: 1.7fr 1.2fr 1.4fr 0.8fr; grid-template-areas: 'brand what sectors company'; } }
-  .footer-brand img { height: 42px; width: auto; margin-bottom: 16px; }
+  .footer-grid { --logo: 42px; --logo-gap: 16px; }
+  .footer-brand img { height: var(--logo); width: auto; margin-bottom: var(--logo-gap); }
+  /* Link columns that share a row with the logo start level with the line under it */
+  @media (min-width: 640px) { .f-what { padding-top: calc(var(--logo) + var(--logo-gap)); } }
+  @media (min-width: 1000px) { .f-sectors, .f-company { padding-top: calc(var(--logo) + var(--logo-gap)); } }
   .footer-brand p { max-width: 320px; margin-bottom: 12px; }
   .footer-brand p:last-child { margin-bottom: 0; }
   .contact-links { display: grid; justify-items: start; gap: 6px; }
