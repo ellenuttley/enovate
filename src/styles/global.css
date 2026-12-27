@@ -64,7 +64,7 @@ a:hover { color: var(--enovate-teal); }
 .on-dark :focus-visible { outline-color: var(--enovate-violet-tint); }
 
 .container { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; position: relative; }
-.measure { max-width: 680px; }
+.measure { max-width: 680px; } /* reading width, only for the founder letter */
 
 /* Bands */
 .section { position: relative; padding-block: var(--section); background: var(--enovate-white); }
@@ -77,7 +77,7 @@ a:hover { color: var(--enovate-teal); }
   + .section:not(.section--mist, .section--sage, .section--midnight) { padding-top: 0; }
 .section-head { margin-bottom: var(--space); }
 .section-head h2 { max-width: 960px; }
-.section-head p { max-width: 720px; margin-top: 20px; font-size: var(--text-lead); line-height: 1.55; }
+.section-head p { margin-top: 20px; font-size: var(--text-lead); line-height: 1.55; }
 .on-dark { color: var(--enovate-on-dark); }
 .on-dark h1, .on-dark h2, .on-dark h3, .on-dark strong { color: var(--enovate-white); }
 .on-dark a:not(.btn) { color: var(--enovate-violet-tint); }

@@ -61,12 +61,12 @@ const dark = tone === 'teal';
   .hero--teal { background: var(--enovate-teal); }
   .hero--mist { background: var(--enovate-mist); }
   .hero--strip { padding-bottom: 0; }
-  .hero-copy { max-width: 700px; }
+  .hero-copy { max-width: 660px; } /* keeps the text clear of the corner shape */
   /* The home page headline (teal hero with the area strip) is the biggest text on the site */
-  .hero--teal.hero--strip .hero-copy { max-width: 780px; }
+  .hero--teal.hero--strip .hero-copy { max-width: 680px; }
   .hero--teal:not(.hero--strip) .hero-copy { max-width: 640px; }
   .hero--teal.hero--strip h1 { font-size: var(--text-display); }
-  .hero-copy .lead { max-width: 620px; margin: 28px 0 0; text-wrap: pretty; }
+  .hero-copy .lead { margin: 28px 0 0; text-wrap: pretty; } /* as wide as the headline */
 
   /* One large shape cropped off the top right, one small partner */
   .hero-shape { width: 520px; height: 480px; top: -120px; right: -150px; }
