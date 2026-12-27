@@ -6,8 +6,15 @@ const { left } = shared;
 ---
 
 <section class={`section section--${tone}`}>
-  <div class="container split">
+  <div class="container">
     <h2>{left.heading}</h2>
-    <ul class="ticks ticks--2">{left.items.map((t) => <li>{t}</li>)}</ul>
+    <ul class="ticks left">{left.items.map((t) => <li>{t}</li>)}</ul>
   </div>
 </section>
+
+<style>
+  /* Heading on top and the list in even columns underneath, so neither sits beside empty space */
+  .left { margin-top: clamp(28px, 4vw, 44px); gap: 18px 40px; font-size: var(--text-lead); font-weight: 500; line-height: 1.45; }
+  @media (min-width: 640px) { .left { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .left { grid-template-columns: repeat(3, 1fr); } }
+</style>

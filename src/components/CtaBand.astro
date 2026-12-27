@@ -17,9 +17,9 @@ const { cta } = shared;
 
 <style>
   .copy { max-width: 560px; }
-  h2 { font-size: clamp(1.9rem, 1.5rem + 2vw, 2.75rem); line-height: 1.12; }
   @media (min-width: 900px) { .copy { padding-top: 8px; } .copy .btn-row { margin-top: 24px; } }
   /* Bottom-right corner, clear of the text and the button */
   .shape { width: 360px; height: 300px; right: -140px; bottom: -170px; }
+  @media (max-width: 1279px) { .shape { width: 240px; height: 200px; right: -120px; bottom: -130px; } }
   @media (max-width: 899px) { .shape { width: 170px; height: 150px; right: -90px; bottom: -90px; } }
 </style>
