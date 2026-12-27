@@ -14,16 +14,15 @@ import areas from '../../data/areas.json';
   <PageHero eyebrow={page.eyebrow} title={areas.heading} accent={areas.headingAccent} lead={areas.intro} crumbs={[{ label: 'What we do' }]} />
 
   <section class="section areas">
-    <div class="container"><AreaCards level="h2" /></div>
-  </section>
-
-  <section class="section section--sage unsure">
     <div class="container">
-      <div>
-        <h2>{page.unsureHeading}</h2>
-        <p>{page.unsureText}</p>
+      <AreaCards level="h2" />
+      <div class="unsure">
+        <div>
+          <h2>{page.unsureHeading}</h2>
+          <p>{page.unsureText}</p>
+        </div>
+        <BookButton />
       </div>
-      <BookButton />
     </div>
   </section>
 
@@ -34,7 +33,7 @@ import areas from '../../data/areas.json';
 
 <style>
   .areas { padding-top: 0; }
-  .unsure { padding-block: var(--space); }
-  .unsure .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+  .unsure { margin-top: var(--space); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding: var(--pad); background: var(--enovate-sage); border-radius: var(--radius); }
+  .unsure h2 { font-size: var(--text-statement); line-height: 1.25; }
   .unsure p { margin-top: 6px; }
 </style>

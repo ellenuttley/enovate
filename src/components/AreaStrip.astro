@@ -28,7 +28,7 @@ const { current } = Astro.props;
   .strip { position: relative; margin-top: var(--space); margin-bottom: -48px; z-index: 1; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   @media (min-width: 900px) { ul { grid-template-columns: repeat(3, 1fr); gap: var(--gap); } }
-  a { display: flex; gap: 14px; height: 100%; padding: 20px; background: var(--enovate-white); border: 1px solid var(--enovate-border); border-radius: var(--radius); box-shadow: var(--shadow); text-decoration: none; }
+  a { display: flex; align-items: center; gap: 14px; height: 100%; padding: 20px; background: var(--enovate-white); border: 1px solid var(--enovate-border); border-radius: var(--radius); box-shadow: var(--shadow); text-decoration: none; }
   .strip a, .strip a strong { color: var(--enovate-teal); }
   .strip a:not([aria-current]):hover { border-color: var(--enovate-violet); }
   .strip a:hover strong { text-decoration: underline; text-decoration-color: var(--enovate-violet); text-decoration-thickness: 2px; text-underline-offset: 4px; }

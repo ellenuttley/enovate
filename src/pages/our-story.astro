@@ -31,7 +31,7 @@ import { paragraphs, rich } from '../lib';
   <Hands />
   <LeftWith tone="white" />
 
-  {/* Runs straight into the footer, so the two read as one Midnight Teal band */}
+  {/* Runs straight into the footer as one Midnight Teal band, with a hairline between */}
   <section class="section section--midnight on-dark close">
     <div class="container">
       <h2>{story.closeHeading}</h2>
@@ -47,6 +47,7 @@ import { paragraphs, rich } from '../lib';
   .letter :global(strong) { color: var(--enovate-teal); }
   .letter .sign { margin: 36px 0 0; line-height: 1.5; }
   .sign strong { font-size: 1.25rem; }
-  .close { padding-bottom: 24px; }
+  .close { padding-bottom: 0; }
+  .close .container { padding-bottom: var(--section); border-bottom: 1px solid var(--enovate-on-dark-line); }
   .close h2 { font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); line-height: 1.07; margin-bottom: 14px; }
 </style>

@@ -26,6 +26,7 @@ const { level: H = 'h3' } = Astro.props;
   .area { position: relative; display: flex; flex-direction: column; border: 1px solid var(--enovate-border); border-radius: var(--radius); overflow: hidden; background: var(--enovate-white); box-shadow: var(--shadow); }
   .area:has(a:focus-visible) { outline: 3px solid var(--enovate-violet); outline-offset: 3px; }
   header { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 172px; padding: var(--pad); color: var(--enovate-white); }
+  @media (max-width: 899px) { header { min-height: 0; gap: 16px; } }
   .area--1 header { background: var(--enovate-violet); }
   .area--2 header { background: var(--enovate-teal); }
   .area--3 header { background: var(--enovate-midnight); }

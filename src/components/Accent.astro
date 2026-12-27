@@ -1,8 +1,11 @@
 ---
 // Highlights one phrase of a headline: violet underline on light, Violet Tint on teal.
+// Hyphenated words (such as "know-how") are kept whole, so a line never ends on a hyphen.
 interface Props { text: string; accent?: string; tint?: boolean }
 const { text, accent = '', tint = false } = Astro.props;
 const at = accent ? text.indexOf(accent) : -1;
+const split = (s: string) => s.split(/(\S+-\S+)/);
+const [before, mid, after] = at < 0 ? [text, '', ''] : [text.slice(0, at), accent, text.slice(at + accent.length)];
 ---
 
-{at < 0 ? text : <>{text.slice(0, at)}<span class={tint ? 'accent-tint' : 'enovate-underline'}>{accent}</span>{text.slice(at + accent.length)}</>}
+{split(before).map((p, i) => (i % 2 ? <span class="nobreak">{p}</span> : p))}{mid && <span class={tint ? 'accent-tint' : 'enovate-underline'}>{split(mid).map((p, i) => (i % 2 ? <span class="nobreak">{p}</span> : p))}</span>}{split(after).map((p, i) => (i % 2 ? <span class="nobreak">{p}</span> : p))}
