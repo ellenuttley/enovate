@@ -45,7 +45,9 @@ const schema = [serviceSchema('Projects and Implementation', page.seoDescription
   /* The project itself is the big piece; the review leads in, handover and coaching follow */
   @media (min-width: 900px) {
     .parts { grid-template-columns: repeat(12, 1fr); gap: 24px; }
-    li:nth-child(1), li:nth-child(4) { grid-column: span 5; }
-    li:nth-child(2), li:nth-child(3) { grid-column: span 7; }
+    /* Rows alternate narrow-wide, wide-narrow, so any number of cards fits */
+    li:nth-child(4n + 1), li:nth-child(4n) { grid-column: span 5; }
+    li:nth-child(4n + 2), li:nth-child(4n + 3) { grid-column: span 7; }
+    li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
 </style>

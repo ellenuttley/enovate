@@ -97,6 +97,14 @@ collections:
           - name: places
             label: Places line
             widget: string
+          - name: footerCopyright
+            label: Footer copyright line
+            widget: string
+            hint: Shown after © and the year at the bottom of every page. The registered company name and number are added below it automatically.
+          - name: footerServing
+            label: Footer "Serving..." line
+            widget: string
+            required: false
           - name: areasServed
             label: Areas served (for search engines)
             widget: list

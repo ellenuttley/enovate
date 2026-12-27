@@ -88,22 +88,36 @@ const isOpenSection = (item: (typeof nav)[number]) =>
   menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
 
   const desktop = window.matchMedia('(min-width: 1000px)');
+  // A menu opened by hovering stays open when its arrow is then clicked,
+  // instead of the click closing it again.
+  let hoverOpened: HTMLElement | null = null;
   for (const li of subs) {
     subButton(li).addEventListener('click', () => {
-      const open = !li.classList.contains('is-open');
+      const open = hoverOpened === li || !li.classList.contains('is-open');
+      hoverOpened = null;
       if (desktop.matches) subs.forEach((other) => setSub(other, false));
       setSub(li, open);
     });
     li.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse' && desktop.matches) subs.forEach((other) => setSub(other, other === li));
+      if (e.pointerType !== 'mouse' || !desktop.matches) return;
+      subs.forEach((other) => setSub(other, other === li));
+      hoverOpened = li;
     });
     li.addEventListener('pointerleave', (e) => {
-      if (e.pointerType === 'mouse' && desktop.matches) setSub(li, false);
+      if (e.pointerType !== 'mouse' || !desktop.matches) return;
+      setSub(li, false);
+      if (hoverOpened === li) hoverOpened = null;
     });
     li.addEventListener('focusout', (e) => {
       if (desktop.matches && !li.contains(e.relatedTarget as Node | null)) setSub(li, false);
     });
   }
+
+  // Tapping or clicking anywhere else closes an open dropdown (touch screens have no hover-out).
+  document.addEventListener('pointerdown', (e) => {
+    if (!desktop.matches) return;
+    for (const li of subs) if (li.classList.contains('is-open') && !li.contains(e.target as Node)) setSub(li, false);
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;

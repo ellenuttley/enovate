@@ -45,10 +45,10 @@ const year = Math.max(2026, new Date().getFullYear());
     <ul class="promises">{site.promises.map((p) => <li>{p}</li>)}</ul>
 
     <div class="footer-bottom">
-      <p>&copy; {year} Enovate Advisory Solutions. Enovate Business Services is a service of Enovate Advisory Solutions.</p>
-      <p>Serving Barnsley, Sheffield, Rotherham, Doncaster and further afield.</p>
+      <p>&copy; {year} {site.footerCopyright}</p>
+      {site.footerServing && <p>{site.footerServing}</p>}
       <p>
-        Company number {site.companyNumber}, registered in England and Wales.
+        {site.legalName}. Company number {site.companyNumber}, registered in England and Wales.
         {(site.registeredOffice || showTodos) && <>{' '}Registered office: <Todo value={site.registeredOffice} label="registered office address" />.</>}
         {site.vatNumber && <>{' '}VAT number {site.vatNumber}.</>}
       </p>
